@@ -124,6 +124,8 @@ You don't now have to import all models from different files to the namespace wh
 
 All is good when no `DEPRECATED` -warnings apper on STDOUT. 
 
-The new default swagger-spec location has changed from `/api/api-docs` to `/swagger.json`, so if your clients depend on that and you haven't specified it manually with `swagger-docs`, distribute the new uri.
+### Publish
+
+The new default swagger-spec location has changed from `/api/api-docs` to `/swagger.json`, so if your clients depend on the spec-url and you haven't specified it manually with `swagger-docs`, distribute the new uri.
 
 ### Enjoy!
