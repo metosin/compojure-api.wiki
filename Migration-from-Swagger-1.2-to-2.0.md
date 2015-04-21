@@ -4,17 +4,20 @@ Compojure-api version before `0.20.0` use the Swagger 1.2 format while `0.20.0` 
 
 # Everything explodes?
 
-Should not, the deprecated macros are still there, complaining to STDOUT of their existence.
+Should not, the deprecated macros are still there and old swagger-parameters are mapped to new ones, but these all will be removed later on so upgrade or pay the penalty on later upgrades. All deprecated things will cause warnings to STDOUT, either at compile-time (`swaggered`-macro) or at runtime (the `swagger-docs`-parameters).
 
 ## Steps
 
 ### Update the dependencies
 
-Both the Compojure-api & The (Ring-)Swagger UI
+#### Compojure-api
 
 [![Clojars Project](http://clojars.org/metosin/compojure-api/latest-version.svg)](http://clojars.org/metosin/compojure-api)
 
-[![Clojars Project](http://clojars.org/metosin/ring-swagger-ui/latest-version.svg)](http://clojars.org/metosin/ring-swagger-ui)
+#### Swagger-ui
+[![Clojars Project](http://clojars.org/metosin/ring-swagger-ui/latest-version.svg)](http://clojars.org/metosin/ring-swagger-ui) 
+
+or latest from [NPM](https://www.npmjs.com/package/swagger-ui)
 
 ### Compile your routes
 
@@ -23,15 +26,15 @@ by evaluating the `defapi`s. There are two meta-data handlers that have changed.
 - `:nickname` --> `:operationId`
 - `:notes` --> `:description`
 
-### dry-run you app
+### Dry-run you app
 
-Most probably your app now starts and works as before, but you are getting loads of warnings to STDOUT. Let's remove those.
+Most probably your app now starts and if so, should works as before, but you are getting loads of warnings to STDOUT about the deprecated stuff.
 
 ### Swagger 2.0 Information model
 
 The `swagger-docs` input format has changed in align to the new spec. If you have defined any parameters to it, they should be changed. 
 
-**note** you can now pass any valid Swagger data in via `swagger-docs`. Cool.
+**Note:** you can now pass any valid Swagger data in via `swagger-docs`. Cool.
 
 #### Old
 
@@ -65,7 +68,7 @@ You should now get rid of the `DEPRECATED: swagger-docs - :license is deprecated
 
 ### Remove the `swaggered`-macro
 
-Routes are collected now from the root, namely by the `compojure.api.routes/api-root` macro.  If you use `defapi`, it does it for you. With 2.0, apis are categorized by tags, which can either be anonymous or defined. Defined tags are presented with the `swagger-docs`. Tags are set via meta-data either to endpoints or to mid-route via `context*`.
+Routes are collected now from the root, by the `compojure.api.routes/api-root` macro.  If you use `defapi`, it does it for you. With 2.0, apis are categorized by tags, which can either be anonymous or defined. Defined tags are presented with the `swagger-docs`. Tags are set via meta-data either to endpoints or to mid-route via `context*`.
 
 #### Old
 
@@ -80,7 +83,19 @@ Routes are collected now from the root, namely by the `compojure.api.routes/api-
         (ok {:sider false})))))
 ```
 
-#### New
+#### New with anonymous tags
+
+```clojure
+(defapi app
+  (swagger-ui)
+  (swagger-docs)
+  (context* "/api" []
+    :tags ["api"]
+    (GET* "/beer" []
+      (ok {:sider false}))))
+```
+
+#### New with named tags
 
 ```clojure
 (defapi app
@@ -99,12 +114,12 @@ You should now get rid of the `DEPRECATED: swaggered is deprecated and removed s
 
 With the awesome [backtick](https://github.com/brandonbloom/backtick), the [#42](https://github.com/metosin/compojure-api/issues/42) is finally fixed.
 
-You don't now have to import all models from different files to the namespace where the `defapi` resides, just the `defroutes*` Vars.
+You don't now have to import all models from different files to the namespace where the `defapi` resides, just the `defroutes*` Vars as one would expect.
 
 ### Finalizing
 
-All is good when no `DEPRECATED` -warnings apper on the console. The new default swagger-spec location has changed from `/api/api-docs` to `/swagger.json`, so if someone depends on that and you haven't specified it manually with `swagger-docs`, distribute the new uri.
+All is good when no `DEPRECATED` -warnings apper on STDOUT. 
+
+The new default swagger-spec location has changed from `/api/api-docs` to `/swagger.json`, so if your clients depend on that and you haven't specified it manually with `swagger-docs`, distribute the new uri.
 
 ### Enjoy!
-
-
