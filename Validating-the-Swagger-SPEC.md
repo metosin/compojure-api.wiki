@@ -17,8 +17,8 @@ Slurp the Swagger Schema, create a validator for it (compiles the Schema on the 
 ```clojure
 (require '[scjsv.core :as scjsv])
 
-(def validate-json (scjsv/validator-json (slurp "https://raw.githubusercontent.com/reverb/swagger-spec/master/schemas/v2.0/schema.json")))
+(def validate (scjsv/validator-json (slurp "https://raw.githubusercontent.com/reverb/swagger-spec/master/schemas/v2.0/schema.json")))
 
-(validate-json (slurp "http://localhost:3000/swagger.json"))
+(validate (slurp "http://localhost:3000/swagger.json"))
 ; nil
 ```
