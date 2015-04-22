@@ -4,7 +4,7 @@ Compojure-api version before `0.20.0` use the Swagger 1.2 format while `0.20.0` 
 
 # Everything explodes?
 
-Should not, the deprecated macros are still there and old swagger-parameters are mapped to new ones, but these all will be removed later on so upgrade or pay the penalty on later upgrades. All deprecated things will cause warnings to STDOUT, either at compile-time (`swaggered`-macro) or at runtime (the `swagger-docs`-parameters).
+Should not, the deprecated macros are still there and old swagger-parameters are mapped to new ones, but these all **will be removed later** on you should upgrade now. All deprecated things will cause warnings to STDOUT, either at compile-time (`swaggered`-macro) or at runtime (the `swagger-docs`-parameters).
 
 One thing, that might happen is that Schema names clash. In Swagger 1.2, all Schemas were scoped only to a single api. With Swagger 2.0, all apis share same Schema definitions. So, if you had several apis that defined a Schema `User` with **different** values, they will clash. Ring-swagger sees this and throws a friendly exception at you:
 
@@ -43,7 +43,7 @@ The `swagger-docs` input format has changed in align to the new spec. If you hav
 #### Old
 
 ```clojure
-(swagger-docs "/api/api-docs"
+(swagger-docs
   :title "Cool api"
   :apiVersion "1.0.0"
   :description "Compojure Sample Web Api"
