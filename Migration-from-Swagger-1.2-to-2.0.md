@@ -38,7 +38,7 @@ Most probably your app now starts and if so, should works as before, but you are
 
 The `swagger-docs` input format has changed in align to the new spec. If you have defined any parameters to it, they should be changed. 
 
-**Note:** you can now pass any valid Swagger data in via `swagger-docs`. Cool.
+**Note:** you can now pass any valid Swagger data in via `swagger-docs`. See how to [validate](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) the spec.
 
 #### Old
 
@@ -67,6 +67,8 @@ The `swagger-docs` input format has changed in align to the new spec. If you hav
           :license {:name "Eclipse 1.0"
                     :url "http://www.eclipse.org/legal/epl-v10.html"}})
 ```
+
+The new version still supports the optional first string parameter - the path.
 
 You should now get rid of the `DEPRECATED: swagger-docs - :license is deprecated, see docs for details.` -warnings.
 
