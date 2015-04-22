@@ -38,7 +38,7 @@ Most probably your app now starts and if so, should works as before, but you are
 
 The `swagger-docs` input format has changed in align to the new spec. If you have defined any parameters to it, they should be changed. 
 
-**Note:** you can now pass any valid Swagger data in via `swagger-docs`. See how to [validate](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) the spec.
+**Note:** you can now pass any valid Swagger data in via `swagger-docs`. To ensure your data is valid swagger spec, you should [validate it](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC).
 
 #### Old
 
