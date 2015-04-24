@@ -120,7 +120,7 @@ You should now get rid of the `DEPRECATED: swaggered is deprecated and removed s
 
 With the awesome [backtick](https://github.com/brandonbloom/backtick), the [#42](https://github.com/metosin/compojure-api/issues/42) is finally fixed.
 
-You don't now have to import all models from different files to the namespace where the `defapi` resides, just the `defroutes*` Vars as one would expect.
+You don't now have to import all models from different files to the namespace where the `defapi` resides, just the `defroutes*` Vars as one would expect. Also, `defroutes*` are automatically referenced over a Var, so one can reload just those routes in a REPL and see the changed results. Swagger-routes are still re-calculated when the `api-root` is reloaded.
 
 ### Finalizing
 
