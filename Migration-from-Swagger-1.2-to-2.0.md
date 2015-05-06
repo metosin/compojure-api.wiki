@@ -1,6 +1,6 @@
 # Do I have to do this?
 
-Compojure-api version before `0.20.0` use the Swagger 1.2 format while `0.20.0` and above use Swagger 2.0. So, if you have a web-api using pre `0.2.0`, this is for you.
+Compojure-api version before `0.20.0` use the Swagger 1.2 format while `0.20.0` and above use Swagger 2.0. So, if you have a web-api using pre `0.20.0`, this is for you.
 
 # Everything explodes?
 
