@@ -557,22 +557,7 @@ or use the `:swagger` restructuring at your route, which  pushes the swagger doc
 
 ### Swagger-aware File-uploads
 
-Mostly provided by Ring-Swagger. Restructuring `:multipart-params` pushes also `multipart/form-data` as the only
-available consumption.
-
-```clojure
-;; versions before 0.23.0
-(require '[compojure.api.upload :as upload])
-
-;; versions 0.23.0+
-(require '[ring.swagger.upload :as upload])
-
-(POST* 
-  "/upload" []
-  :multipart-params [file :- upload/TempFileUpload]
-  :middlewares [upload/wrap-multipart-params]
-  (ok (dissoc file :tempfile)))
-```
+[Swagger-aware File-uploads](https://github.com/metosin/compojure-api/wiki/Swagger-aware-File-uploads)
 
 ## Route-specific middlewares
 
