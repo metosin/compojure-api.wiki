@@ -6,7 +6,7 @@
 - [[Exception handling|Exception-handling]]
 - [[Creating your own metadata handlers|Creating-your-own-metadata-handlers]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
-- [[Migration from Swagger 1.2 to 2.0|Migration-from-Swagger-1.2-to-2.0]] - If you are upgrading your existing pre `0.20.0` compojure-api app to use `0.20.0` or later, you have to migrate the Swagger models
+- [[Migration from Swagger 1.2 to 2.0|Migration-from-Swagger-1.2-to-2.0]] - Check this when upgrading from pre `0.20.0` Compojure-api to later version.
 
 ## Example projects
 
