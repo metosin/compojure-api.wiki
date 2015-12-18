@@ -11,3 +11,7 @@
 ## Example projects
 
 - [Official example projects](https://github.com/metosin/compojure-api-examples)
+
+## Other resources
+
+- Using [Buddy](https://github.com/funcool/buddy) with Compojure-api: https://gist.github.com/Deraen/ef7f65d7ec26f048e2bb
