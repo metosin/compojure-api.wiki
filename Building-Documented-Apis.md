@@ -431,13 +431,15 @@ an `InternalServerError` is raised with the schema validation errors.
 
 ```clojure
 (GET* "/" []
-  :query-params [return :- (s/enum :200 :403 :404)]
-  :responses    {403 {:schema {:code s/Str}, :description "spiders?"}}
-                 404 {:schema {:reason s/Str}, :description "lost?"}}
+  :query-params [return :- (s/enum :200 :301 :403 :404)]
+  :responses    {301 {:schema s/Str, :description "new place!", :headers {:location s/Str}}
+                 403 {:schema {:code s/Str}, :description "spiders?"}}
+                 404 {:schema {:reason s/Str}, :description "lost?"}
   :return       Total
   :summary      "multiple returns models"
   (case return
     :200 (ok {:total 42})
+    :301 (moved-permanently "http://www.new-total.com")
     :403 (forbidden {:code "forest"})
     :404 (not-found {:reason "lost"})))
 ```
