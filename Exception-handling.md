@@ -27,3 +27,15 @@ example to override the default case + add a custom exception type + handler for
   (GET* "/bang" [] (throw (RuntimeException. "kosh")))
   (GET* "/calm" [] (throw (ex-info "fail" {:type ::calm, :oil "snake"}))))
 ```
+
+## Logging
+
+By default only `:compojure.api.exception/default` handler logs the messages. *Since 0.24.5*, to add logging to other default handlers you can use function `compojure.api.exception/with-logging`:
+
+```clj
+(defapi
+  {:exceptions {:handlers {::ex/request-parsing (ex/with-logging ex/request-parsing-handler)}}}
+  (POST* "/bang" [] (ok)))
+```
+
+`with-logging` just wraps the given handler function and calls simple logging function before calling the handler. To control what is logged create your own handlers or own logging wrapper.
