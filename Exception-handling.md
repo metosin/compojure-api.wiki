@@ -34,8 +34,9 @@ By default only `:compojure.api.exception/default` handler logs the messages. *S
 
 ```clj
 (defapi
-  {:exceptions {:handlers {::ex/request-parsing (ex/with-logging ex/request-parsing-handler)}}}
+  {:exceptions {:handlers {::ex/request-parsing (ex/with-logging ex/request-parsing-handler :info)
+                           ::ex/response-validation (ex/with-logging ex/response-validation-handler :error)}}}
   (POST* "/bang" [] (ok)))
 ```
 
-`with-logging` just wraps the given handler function and calls simple logging function before calling the handler. To control what is logged create your own handlers or own logging wrapper.
+`with-logging` just wraps the given handler function and calls simple logging function before calling the handler. The function takes optional second argument to set the log level for messages, this is useful to mark e.g. request parsing errors caused by bad clients less important. To control what is logged create your own handlers or own logging wrapper.
