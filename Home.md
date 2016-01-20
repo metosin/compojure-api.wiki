@@ -7,7 +7,7 @@
 - [[Creating your own metadata handlers|Creating-your-own-metadata-handlers]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 - [[Migration from Swagger 1.2 to 2.0|Migration-from-Swagger-1.2-to-2.0]] (Compojure-api 0.20.0+)
-- [[Migration to Compojure-api 1.0.0+|Migration-Guide-to-1.0.0-]]
+- [[Migration to Compojure-api 1.0.0+|Migration-Guide-to-1.0.0]]
 
 ## Example projects
 
