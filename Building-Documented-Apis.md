@@ -23,7 +23,7 @@ to the underlaying `api-middleware` for configuring your middlewares.
 
 (def app
   (api
-    {:formats [:json-kw]}
+    {:format {:formats [:json-kw]}}
     (context "/api" []
       (GET "/ping" [] (ok {:ping "pong"})))))
       
@@ -37,7 +37,7 @@ to the underlaying `api-middleware` for configuring your middlewares.
 
 ```clojure
 (defapi app
-  {:formats [:json-kw]}
+  {:format {:formats [:json-kw]}}
   (context "/api" []
     (GET "/ping" [] (ok {:ping "pong"}))))
 ```
