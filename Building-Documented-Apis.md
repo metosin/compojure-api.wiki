@@ -120,7 +120,7 @@ If the embedded (Ring-)Swagger-UI isn't enough for you, you can exclude it from 
 (defapi app
   (swagger-ui)
   (swagger-docs)
-  (context "/api" []
+  (context* "/api" []
     legacy-route
     (POST* "/echo" {body :body-params} (ok body))))
 ```
