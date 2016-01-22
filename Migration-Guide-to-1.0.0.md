@@ -60,11 +60,11 @@ might get AssertionError saying:
 
 Act accordingly.
 
-## Middlewares
+## Middleware
 
 Rename `middlewares` calls to `middleware`. Rename `:middlewares` restructuring to `:middleware`.
 
-Define middlewares as vector of middleware functions, or vectors of middleware functions and parameters. When a vector is seen, the first item is used as middleware function and the rest are passed in as options to the function. Another way to set middleware options is using anonymous function.
+Define middleware as vector of middleware functions, or vectors of middleware functions and parameters. When a vector is seen, the first item is used as middleware function and the rest are passed in as options to the function. Another way to set middleware options is using anonymous function.
 
 ```clj
 ;; OLD
@@ -75,7 +75,7 @@ Define middlewares as vector of middleware functions, or vectors of middleware f
 :middleware [wrap-bar #(wrap-foo % {:option 1})]
 ```
 
-The reason for this change is that it makes it easier for Compojure-api to handle middlewares as data. [Duct](https://github.com/weavejester/duct/wiki/Components#handlers) uses similar format.
+The reason for this change is that it makes it easier for Compojure-api to handle middleware as data. [Duct](https://github.com/weavejester/duct/wiki/Components#handlers) uses similar format.
 
 ## Seeing extra WARNINGs?
 
