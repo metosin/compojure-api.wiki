@@ -67,12 +67,16 @@ Rename `middlewares` calls to `middleware`. Rename `:middlewares` restructuring 
 Define middlewares as vector of middleware functions, or vectors of middleware functions and parameters. When a vector is seen, the first item is used as middleware function and the rest are passed in as options to the function. Another way to set middleware options is using anonymous function.
 
 ```clj
+;; OLD
 :middleware [wrap-bar (wrap-foo {:option 1})]
-;; =>
+;; NEW - VECTOR
 :middleware [wrap-bar [wrap-foo {:option 1}]]
-;; or
+;; NEW - ANONYMOUS FUNCTION
 :middleware [wrap-bar #(wrap-foo % {:option 1})]
 ```
+
+The reason for this change is that it makes it easier for Compojure-api to handle middlewares as data. [Duct](https://github.com/weavejester/duct/wiki/Components#handlers) uses similar format.
+
 ## Seeing extra WARNINGs?
 
 > "Not all child routes satisfy compojure.api.routing/Routing."
