@@ -77,6 +77,10 @@ Define middleware as vector of middleware functions, or vectors of middleware fu
 
 The reason for this change is that it makes it easier for Compojure-api to handle middleware as data. [Duct](https://github.com/weavejester/duct/wiki/Components#handlers) uses similar format.
 
+### Custom `restructure-param` methods
+
+`:middlewares` key is renamed to `:middleware`.
+
 ## Seeing extra WARNINGs?
 
 > "Not all child routes satisfy compojure.api.routing/Routing."
