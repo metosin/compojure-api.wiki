@@ -62,8 +62,17 @@ Act accordingly.
 
 ## Middlewares
 
-**TODO**
+Rename `middlewares` calls to `middleware`. Rename `:middlewares` restructuring to `:middleware`.
 
+Define middlewares as vector of middleware functions, or vectors of middleware functions and parameters. When a vector is seen, the first item is used as middleware function and the rest are passed in as options to the function. Another way to set middleware options is using anonymous function.
+
+```clj
+:middleware [wrap-bar (wrap-foo {:option 1})]
+;; =>
+:middleware [wrap-bar [wrap-foo {:option 1}]]
+;; or
+:middleware [wrap-bar #(wrap-foo % {:option 1})]
+```
 ## Seeing extra WARNINGs?
 
 > "Not all child routes satisfy compojure.api.routing/Routing."
