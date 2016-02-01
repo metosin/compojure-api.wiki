@@ -1,3 +1,9 @@
+## About
+
+`1.0.0` is a big release with lot's of small breaking changes - for the better! We have tried to make the migration as smooth as possible; with most/all things should break nicely at compile-time, with informative error messages.
+
+**NOTE** If you are currently not using the latest pre-1.0.0 version (the `0.24.5`), update first to it and see if you apis compile ok. We have dropped some of the old deprecation warnings/errors from 1.0.0.
+
 ## Read
 
 the [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.md).
@@ -5,7 +11,7 @@ the [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.m
 ## Update the dependency
 
 ```clj
-[metosin/compojure-api "1.0.0-SNAPSHOT"]
+[metosin/compojure-api "1.0.0-RC1"]
 ```
 
 ## Convert route-macros 
@@ -18,7 +24,8 @@ Find and replace the following:
 * `PATCH*` => `PATCH`
 * `DELETE*` => `DELETE`
 * `OPTIONS*` => `OPTIONS`
-* `POST*` => `PUT`
+* `POST*` => `POST`
+* `PUT*` => `PUT`
 * `context*` => `context`
 * `defroutes*` => `defroutes`
 
@@ -79,7 +86,14 @@ The reason for this change is that it makes it easier for Compojure-api to handl
 
 ### Custom `restructure-param` methods
 
-`:middlewares` key is renamed to `:middleware`.
+If you have created custom dispatch functions, you might get these error messages when compiling your apis:
+
+> ":middlewares is deprecated with 1.0.0, use :middleware instead."
+
+or
+> ":parameters is deprecated with 1.0.0, use :swagger instead."
+
+Changing those should be streightforward. See previous chapter for details on the new syntax.
 
 ## Seeing extra WARNINGs?
 
@@ -102,9 +116,13 @@ errors regardless of the api-settings
     ...))
 ```
 
-## Still some issues?
+## Still having issues?
 
-Goto https://clojurians.slack.com/messages/ring-swagger/, yell 'compojure-api' at #clojure on Freenode, file an issue or update this guide.
+If this guide is missing something relevant, feel free to update it. 
+
+If you need help, you find us on Slack - https://clojurians.slack.com/messages/ring-swagger/ or you can shout `compojure-api` at #clojure on Freenode to summon someone. Or you can file an issue or update this guide.
+
+All feedback welcome.
 
 ## All good?
 
