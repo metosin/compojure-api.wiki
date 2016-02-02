@@ -2,6 +2,7 @@
 
 ## Specific topics
 
+- [[Swagger integration|Swagger-integration]]
 - [[Component integration|Component-integration]]
 - [[Exception handling|Exception-handling]]
 - [[Creating your own metadata handlers|Creating-your-own-metadata-handlers]]
