@@ -58,6 +58,47 @@ Vanilla Compojure routes will not produce any swagger-docs (as they do not satis
 * the following are removed from `sweet`: `let-request`, `routing`, `wrap-routes`
   * replace them somehow, or just accept do docs will be generated
 
+## Swagger artefacts
+
+* `swagger-ui` and `swagger-docs` are deprecated (and thus - removed from sweet). Convert them either to:
+  * `swagger-routes` (allows separate middleware to be applied)
+  * api-options under `:swagger` (keeps all configuration in one place)
+
+#### old format
+
+```clj
+(api
+  (swagger-ui "/api-docs" 
+              {:validatorUrl nil, :swagger-docs "/swagger2.json"})
+  (swagger-docs "/swagger2.json"
+                {:info {:title "Swagger api"}})
+  ...)
+```
+
+#### swagger-routes
+
+```clj
+(api
+  (swagger-routes
+     {:ui "/api-docs" 
+      :spec "/swagger2.json"
+      :options {:ui {:validatorUrl nil}}
+      :data {:info {:title "Swagger api"}}})
+  ...)
+```
+
+#### api-options
+
+```clj
+(api
+  {:swagger
+   {:ui "/api-docs"
+    :spec "/swagger2.json"
+    :options {:ui {:validatorUrl nil}}
+    :data {:info {:title "Swagger api"}}}
+   ...)
+``` 
+
 ## Api-level coercion
 
 If you have used `:coercion` options with the api - when compiling the `api` form, you
