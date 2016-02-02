@@ -12,6 +12,7 @@
 ## Example projects
 
 - [Official example projects](https://github.com/metosin/compojure-api-examples)
+- [authenticated-compojure-api](https://github.com/JarrodCTaylor/authenticated-compojure-api) - An example compojure-api app demonstrating basic and token authentication using buddy
 
 ## Other resources
 
