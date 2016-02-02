@@ -33,7 +33,7 @@ See also [swagger-ui options](https://github.com/swagger-api/swagger-ui#paramete
 ```clj
 (api
   {:swagger
-   {:ui "/"
+   {:ui "/api-docs"
     :spec "/swagger.json"
     :options {:ui {:validatorUrl nil}}
     :data {:info {:version "1.0.0"
