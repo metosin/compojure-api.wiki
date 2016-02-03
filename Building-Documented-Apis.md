@@ -411,7 +411,7 @@ app supports), as opposed to the [Ring Spec](https://github.com/mmcgrana/ring/bl
   (GET* "/hello" []
     :return String
     :query-params [name :- String]
-    :notes   "<h1>hello world.</h1>"
+    :description "<h1>hello world.</h1>"
     :summary "echoes a string from query-params"
     (ok (str "hello, " name))))
 ```
