@@ -8,13 +8,12 @@ There is prepackaged middleware `compojure.api.middleware/api-middleware` for co
     - default supported protocols are: `:json-kw`, `:yaml-kw`, `:edn`, `:transit-json` and `:transit-msgpack`
     - enabled protocol support is also published into Swagger docs via `ring.swagger.middleware/wrap-swagger-data`.
     
-All middlewares are preconfigured with good/opinionated defaults, but one can override the configurations by passing a options Map into the `api-middleware`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.middleware.html#var-api-middleware) for details.
+All middlewares are preconfigured with good/opinionated defaults, but one can override the configurations by passing an options Map into the `api-middleware`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.middleware.html#var-api-middleware) for details.
 
 ## Api macro
 
-To get all the benefits of Compojure-api, one should wrap the apis into `compojure.api.core/api`-macro. It is responsible for creating and publishing
-the compile-time route-tree from your api, enabling the Swagger documentation. It takes an optional map as a first parameter which is passed directly
-to the underlaying `api-middleware` for configuring the used middlewares.
+To get all the benefits of Compojure-api, one should wrap the apis in the `compojure.api.core/api` macro. It is responsible for creating and publishing the compile-time route-tree from your api and enabling the Swagger documentation. It takes an optional map as a first parameter which is passed directly
+to the underlaying `api-middleware` for configuring your middlewares.
 
 ```clojure
 (ns example.handler
@@ -24,7 +23,7 @@ to the underlaying `api-middleware` for configuring the used middlewares.
 
 (def app
   (api
-    {:formats [:json-kw]}
+    {:format {:formats [:json-kw]}}
     (context "/api" []
       (GET "/ping" [] (ok {:ping "pong"})))))
       
@@ -38,14 +37,14 @@ to the underlaying `api-middleware` for configuring the used middlewares.
 
 ```clojure
 (defapi app
-  {:formats [:json-kw]}
+  {:format {:formats [:json-kw]}}
   (context "/api" []
     (GET "/ping" [] (ok {:ping "pong"}))))
 ```
 
 ## Custom middlewares
 
-To help setting up custom middleware there is a `compojure.api.core/middlewares` macro:
+To help with setting up custom middleware, there is a `compojure.api.core/middlewares` macro:
 
 ```clojure
 (require '[ring.middleware.head :refer [wrap-head]])
@@ -56,7 +55,7 @@ To help setting up custom middleware there is a `compojure.api.core/middlewares`
       (GET "/ping" [] (ok {:ping "pong"})))))
 ```
 
-If you want to wrap you complete app in some middlewares, `defapi` returns handler which you can wrap just like with regular `defroutes`:
+If you want to wrap your complete app in middleware, `defapi` returns a handler which you can wrap just like with regular `defroutes`:
 
 ```clojure
 (defapi app' ...)
@@ -66,15 +65,14 @@ If you want to wrap you complete app in some middlewares, `defapi` returns handl
 ## Route macros
 
 One can use either [vanilla Compojure routes](https://github.com/weavejester/compojure/wiki) or their enhanced versions from `compojure.api.core`.
-Enhanced versions have `*` in their name (`GET*`, `POST*`, `context*`, `defroutes*` etc.) so that they don't get mixed up with the originals.
-Enhanced version can be used exactly as their ancestors but also allow new features via extendable meta-data handlers.
+Enhanced versions have `*` in their name (`GET*`, `POST*`, `context*`, `defroutes*` etc.) so as to avoid conflict with the originals.
+Enhanced versions can be used exactly as their ancestors but also allow new features via extendable meta-data handlers.
 
 ## Sweet
 
-Namespace `compojure.api.sweet` is a public entry point for all routing macros. It imports the enchanced route macros from `compojure.api.core`,
-swagger-stuff from `compojure.api.swagger` and few extras from `compojure.core`. 
+Namespace `compojure.api.sweet` is a public entry point for all routing macros. It imports the enhanced route macros from `compojure.api.core`, swagger-stuff from `compojure.api.swagger` and a few extras from `compojure.core`. 
 
-There is also `compojure.api.legacy` namespace which contains rest of the public vars from `compojure.core` (the `GET`, `POST` etc. endpoint macros which are not contained in `sweet`). Using `sweet` in conjunction with `legacy` should provide a drop-in-replacement for `compojure.core` - with new new route goodies.
+There is also `compojure.api.legacy` namespace which contains the rest of the public vars from `compojure.core` (the `GET`, `POST` etc. endpoint macros which are not contained in `sweet`). Using `sweet` in conjunction with `legacy` should provide a drop-in-replacement for `compojure.core` - with new route goodies.
 
 ### sample sweet application
 
@@ -93,11 +91,11 @@ There is also `compojure.api.legacy` namespace which contains rest of the public
 
 Compojure-api uses [Swagger](https://github.com/wordnik/swagger-core/wiki) for route documentation.
 
-Enabling Swagger route documentation in your application is done by:
+To enable Swagger route documentation in your application:
 
-- Wrap your api-applicaiton into an `api` (or `defapi`).
+- Wrap your API-application into an `api` (or `defapi`).
   - uses macro-peeling & source linking to reconstruct the route tree from route macros at macro-expansion time (~no runtime penalty)
-  - if you intend to split your routes behind multiple Vars via `defroutes`, use `defroutes*` instead so that their routes get also collected. **Note:** since `0.20.0` the `defroutes*` are automatically referenced over a Var to get smoother development flow.
+  - if you intend to split your routes behind multiple Vars via `defroutes`, use `defroutes*` instead so that their routes get also collected. **Note:** since `0.20.0` the `defroutes*` are automatically referenced over a Var for a smoother development flow.
   - Add `:no-doc` metadata to any routes you don't want to appear in the documentation
 - Add `compojure.api.swagger/swagger-docs` route to publish the swagger spec
 - **optionally** Mount `compojure.api.swagger/swagger-ui` to add the [Swagger-UI](https://github.com/metosin/ring-swagger-ui) to the web app.
@@ -122,7 +120,7 @@ If the embedded (Ring-)Swagger-UI isn't enough for you, you can exclude it from 
 (defapi app
   (swagger-ui)
   (swagger-docs)
-  (context "/api" []
+  (context* "/api" []
     legacy-route
     (POST* "/echo" {body :body-params} (ok body))))
 ```
@@ -133,7 +131,7 @@ The above sample application mounts swagger-docs to root `/` and serves the swag
 
 The resulting swagger-spec data (published by the `swagger-docs`) is combined from three sources:
 - Compile-time route & schema information, generated for you by the lib
-- Run-time extra information from the middlewares, passed in with the request
+- Run-time extra information from the middleware passed in with the request
 - User-set custom information
 
 #### Compile-time route & schema information
@@ -143,14 +141,14 @@ Passed in automatically via request injection.
 #### Run-time injected information
 
 By default, the application wire-format serialization capabilities (`:produces` and `:consumes`)
-are injected in automatially by the `api` machinery.
+are injected in automatically by the `api` machinery.
 
 One can contribute extra arbitrary swagger-data (like swagger security definitions) to the docs via
-`ring.swagger.middleware/wrap-swagger-data` middleware.
+the `ring.swagger.middleware/wrap-swagger-data` middleware.
  
 #### User-set custom information
 
-The `swagger-docs` can be used without parameters, but one can set any valid root-level Swagger Data via it.
+The `swagger-docs` can be used without parameters, but one can also set any valid root-level Swagger Data with it.
 
 ##### With defaults:
 
@@ -181,7 +179,7 @@ See [wiki](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-
 
 ### Customizing Swagger output
 
-One can configure Ring-Swagger by providing options to `api-middleware` for key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
+One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
 
 ```clojure
 (defapi app
@@ -193,12 +191,12 @@ One can configure Ring-Swagger by providing options to `api-middleware` for key 
 
 ### Api Validation
 
-To ensure that your API is valid, one can call `compojure.api.swagger/validate`. It takes the api (the ring handler returned by `api` or `defapi`) as an parameter and returns the api of throws an Exception. The validation does the following:
+To ensure that your API is valid, one can call `compojure.api.swagger/validate`. It takes the api (the ring handler returned by `api` or `defapi`) as an parameter and returns the api or throws an Exception. The validation does the following:
 
-1. if the api is not an swagger api (does not the `swagger-docs` mounted) and compiles, it's valid
-2. if the api is an swagger api (does have the `swagger-docs` mounted):
+1. if the api is not a swagger api (does not the `swagger-docs` mounted) and compiles, it's valid
+2. if the api is a swagger api (does have the `swagger-docs` mounted):
    - Ring Swagger is called to verify that all Schemas can be transformed to Swagger JSON Schemas
-   - the swagger-spec endpoint is called with 200 responses status
+   - the swagger-spec endpoint is called with 200 response status
 
 ```clojure
 (require '[compojure.api.sweet :refer :all])
@@ -219,17 +217,14 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
 
 ```
 
-**TODO**: optionally [validate](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) the swagger spec itself againt the JSON Schema.
+**TODO**: optionally [validate](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) the swagger spec itself against the JSON Schema.
 
 ### Bi-directional routing
 
-Inspired by the awesome [bidi](https://github.com/juxt/bidi), Compojure-api also supports bi-directional routing. Routes can be attached with a
-`:name` and other endpoints can refer to them via `path-for` macro (or `path-for*` function). `path-for` takes the route-name and optionally a map
-of path-parameters needed to construct the full route. Normal ring-swagger path-parameter serialization is used, so one can use all supported Schema
+Inspired by the awesome [bidi](https://github.com/juxt/bidi), Compojure-api also supports bi-directional routing. Routes can be attached with a `:name` and other endpoints can refer to them via `path-for` macro (or `path-for*` function). `path-for` takes the route-name and optionally a map of path-parameters needed to construct the full route. Normal ring-swagger path-parameter serialization is used, so one can use all supported Schema
 elements as the provided parameters.
 
-Route names should be keywords. Compojure-api ensures that there are no duplicate endpoint names within an `api`, raising a `IllegalArgumentException`
-at compile-time if it founds multiple routes with same name. Route name is published as `:x-name` into the Swagger docs.
+Route names should be keywords. Compojure-api ensures that there are no duplicate endpoint names within an `api`, raising a `IllegalArgumentException` at compile-time if it finds multiple routes with the same name. Route name is published as `:x-name` into the Swagger docs.
 
 ```clojure
 (fact "bi-directional routing with path-parameters"
@@ -258,8 +253,8 @@ at compile-time if it founds multiple routes with same name. Route name is publi
 
 ## Schemas
 
-Compojure-api uses the [Schema](https://github.com/Prismatic/schema) to describe data models, backed up by
-[ring-swagger](https://github.com/metosin/ring-swagger) for mapping the models int Swagger JSON Schemas.
+Compojure-api uses the [Schema](https://github.com/Prismatic/schema) library to describe data models, backed up by
+[ring-swagger](https://github.com/metosin/ring-swagger) for mapping the models into Swagger JSON Schemas.
 With Map-based schemas, Keyword keys should be used instead of Strings.
 
 ### Coercion
@@ -281,14 +276,14 @@ One can override the default coercion behavior by providing a coercion function 
 1. api-middleware option `:coercion`
 2. route-level restructuring `:coercion`
 
-As the coercion function takes in the ring-request, one can select coercion matcher based on the user selected wire
+As the coercion function takes in the ring-request, one can select a coercion matcher based on the user-selected wire
 format or any other header. The plan is to provide extendable protocol-based coercion out-of-the-box (Transit doesn't
 need any coercion, XML requires some extra love with sequences). Stay tuned.
 
-Examples on overriding the default coercion can found in the [the tests](./test/compojure/api/coercion_test.clj).
+Examples of overriding the default coercion can found in the [the tests](./test/compojure/api/coercion_test.clj).
 
-All coercion code uses the internally `ring.swagger.schema/coerce!`, which throws managed exceptions when a value
-can't be coerced. The `api-middleware` catches these exceptions and returns the validation error as serializable
+All coercion code uses `ring.swagger.schema/coerce!` internally, which throws managed exceptions when a value
+can't be coerced. The `api-middleware` catches these exceptions and returns the validation error as a serializable
 Clojure data structure, sent to the client.
 
 One can also call `ring.swagger.schema/coerce!` manually:
@@ -314,12 +309,11 @@ keyword-values in Liberator-style. Keys are used as a dispatch value into `restr
 which generates extra code into the endpoints. If one tries to use a key that doesn't have a dispatch function,
 a compile-time error is raised.
 
-There is lot's of available keys in [meta](https://github.com/metosin/compojure-api/blob/master/src/compojure/api/meta.clj)
-namespace, which are always available. These include:
+There are a number of available keys in the [meta](https://github.com/metosin/compojure-api/blob/master/src/compojure/api/meta.clj) namespace, which are always available. These include:
 - input & output schema definitions (with automatic coercion and swagger-data extraction)
 - extra swagger-documentation like `:summary`, `:description`, `:tags`
 
-One can also easily create own dispatch handlers, just add new dispatch function to the multimethod.
+One can also easily create one's own dispatch handlers, just add a new dispatch function to the multimethod.
 
 ```clojure
 (s/defschema User {:name s/Str
@@ -329,7 +323,7 @@ One can also easily create own dispatch handlers, just add new dispatch function
   
 (POST* "/echo" []
   :summary "echoes a user from a body" ; for swagger-documentation
-  :body [user User]                    ; validates/coerces the body to be User-schema, assignes it to user (lexically scoped for the endpoint body) & generated the needed swagger-docs
+  :body [user User]                    ; validates/coerces the body to be User-schema, assigns it to user (lexically scoped for the endpoint body) & generates the needed swagger-docs
   :return User                         ; validates/coerces the 200 response to be User-schema, generates needed swagger-docs
   (ok user))                           ; the body itself.
 ```
@@ -343,7 +337,7 @@ You can also wrap models in containers (`vector` and `set`) and add descriptions
 ```clojure
 (POST* "/echos" []
   :return [User]
-  :body [users (describe #{Users} "a set on users")]
+  :body [users (describe #{Users} "a set of users")]
   (ok users))
 ```
 
@@ -398,7 +392,7 @@ Raw values / primitives (e.g. not sequences or maps) can be returned when a `:re
 (while RFC4627 forbids it).
 
 *note* setting a `:return` value as `String` allows you to return raw strings (as JSON or whatever protocols your
-app supports), opposed to the [Ring Spec](https://github.com/mmcgrana/ring/blob/master/SPEC#L107-L120).
+app supports), as opposed to the [Ring Spec](https://github.com/mmcgrana/ring/blob/master/SPEC#L107-L120).
 
 ```clojure
 (context "/primitives" []
@@ -424,9 +418,9 @@ app supports), opposed to the [Ring Spec](https://github.com/mmcgrana/ring/blob/
 
 ## Response-models
 
-Key `:responses` takes a map of http-status-code to schema-definitions map
+Key `:responses` takes a map of HTTP status codes to Schema definitions maps
 (with optional `:schema`, `:description` and `:headers` keys). `:schema` defines the return model
-and get's automatic coercion for it. If a route tries to return an invalid response value,
+and gets automatic coercion for it. If a route tries to return an invalid response value,
 an `InternalServerError` is raised with the schema validation errors.
 
 ```clojure
@@ -472,13 +466,13 @@ disable the coercion with:
   ...
 ```
 
-or use the `:swagger` restructuring at your route, which  pushes the swagger docs for the routes:
+or use the `:swagger` restructuring at your route, which pushes the swagger docs for the routes:
 
 ```clojure
 (GET* "/route" [q]
   :swagger {:x-name :boolean
             :operationId "echoBoolean"
-            :description "Ehcoes a boolean"
+            :description "Echoes a boolean"
             :parameters {:query {:q s/Bool}}}
   ;; q might be anything here.
   (ok {:q q}))
