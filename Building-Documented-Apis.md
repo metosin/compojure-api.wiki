@@ -1,5 +1,3 @@
-# TODO: changes for 1.0.0
-
 ## Sweet
 
 Namespace `compojure.api.sweet` is a public entry point for most of the routing stuff. It imports the enhanced route macros from `compojure.api.core`, swagger-routes from `compojure.api.swagger`, apis from `compojure.api.api` and a few extras from `ring.swagger.json-schema`. In most cases, it's the only import you need.
