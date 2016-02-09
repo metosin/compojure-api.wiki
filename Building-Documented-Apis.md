@@ -8,27 +8,47 @@ There is prepackaged middleware `compojure.api.middleware/api-middleware` for co
     - default supported protocols are: `:json-kw`, `:yaml-kw`, `:edn`, `:transit-json` and `:transit-msgpack`
     - enabled protocol support is also published into Swagger docs via `ring.swagger.middleware/wrap-swagger-data`.
     
-All middlewares are preconfigured with good/opinionated defaults, but one can override the configurations by passing an options Map into the `api-middleware`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.middleware.html#var-api-middleware) for details.
+All middleware are preconfigured with good/opinionated defaults, but one can override the configurations by passing an options Map into the `api-middleware`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.middleware.html#var-api-middleware) for details.
 
-## Api macro
+## Api
 
-To get all the benefits of Compojure-api, one should wrap the apis in the `compojure.api.core/api` macro. It is responsible for creating and publishing the compile-time route-tree from your api and enabling the Swagger documentation. It takes an optional map as a first parameter which is passed directly
-to the underlaying `api-middleware` for configuring your middlewares.
+The top-level route-function in compojure-api is `api`. In takes an optional options map and a sequence of ring-handlers for request processing. Api mounts the `api-middleware` and creates a route-tree from the handlers and injects it to the to be used in swagger-docs and bi-directional routing. Optionally, one can configure all the swagger things via api options under `:swagger`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.api.html) for details.
 
-```clojure
-(ns example.handler
-  (:require [ring.util.http-response :refer [ok]]
-            [compojure.api.core :refer :all]
-            [compojure.core :refer :all]))
+### Api with defaults
+
+```clj
+(require '[compojure.api.sweet :refer :all])
+(require '[ring.util.http-response :refer :all])
 
 (def app
   (api
-    {:format {:formats [:json-kw]}}
-    (context "/api" []
-      (GET "/ping" [] (ok {:ping "pong"})))))
+    (GET "/ping" []
+      (ok {:ping "pong"}))))
       
-(slurp (:body (app {:request-method :get :uri "/api/ping"})))
+(slurp (:body (app {:request-method :get :uri "/ping"})))
 ; => "{\"ping\":\"pong\"}"
+```
+
+### Api with custom options
+
+```clj
+(def app
+  (api
+   {:api {invalid-routes-fn handle-missing-routes-fn}
+    :exceptions {:handlers {::ex/default custom-exception-handler
+                            ::custom-error custom-error-handler}}
+                            :formats [:json-kw :edn :transit-json]
+    :format {:response-opts {:transit-json {:handlers transit/writers}}
+              :params-opts {:transit-json {:handlers transit/readers}}}
+    :coercion my-domain-coercion
+    :ring-swagger {:ignore-missing-mappings? true}
+    :swagger {:ui "/"
+               :spec "/swagger.json"
+               :options {:ui {:validatorUrl nil}
+               :data {:info {:version "1.0.0", :title "Thingies API"}}
+                      :tags [{:name "math", :description "Math with parameters"}]}}}
+    (GET "/ping" []
+      (ok {:ping "pong"}))))
 ```
 
 ## Defapi
