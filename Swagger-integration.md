@@ -1,21 +1,43 @@
 # Swagger
 
-http://swagger.io/
+Compojure-api supports natively [Swagger](http://swagger.io/), with help of
+[Ring-Swagger](https://github.com/metosin/ring-swagger)
+& [ring-swagger-ui](https://github.com/metosin/ring-swagger-ui).
 
-# Getting started
+# Artifacts
 
-In order to use swagger, [a swagger spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) needs to be generated. Optionally a local [a swagger ui](https://github.com/swagger-api/swagger-ui) can be mounted.
+In order to use swagger, [a swagger spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) needs to be generated. It contains information about the routes, data models and common api capabilities. Optionally a local [a swagger ui](https://github.com/swagger-api/swagger-ui) can be mounted.
 
-Simplest way to get both the spec and the ui is to use the `compojure.api.swagger/swagger-routes` handler. Without any parameters, it uses defaults where swagger-ui is mounted to `/` and the spec is generated to `/swagger.json`.
+There are two way to mount the swagger things:
+
+## Swagger-routes
+
+A route function `compojure.api.swagger/swagger-routes`, bundling the spec-route
+`compojure.api.swagger/swagger-docs` and the ui-route `compojure.api.swagger/swagger-ui`.
+It takes an optional options map. Without any parameters, it uses defaults to swagger-ui is
+mounted to `/` and the spec is generated to `/swagger.json`.
+
+**Note** `swagger-docs` and `swagger-ui` are not part of the public api since 1.0.0. Use `swagger-routes` instead.
 
 ```clojure
 (defapi app
   (swagger-routes)
   (GET "/ping" []
     (ok {:message "pong"})))
+
+; same as
+(defapi app
+  (swagger-routes
+    {:ui "/", :spec "/swagger.json"})
+  (GET "/ping" []
+    (ok {:message "pong"})))
 ```
 
-Same can be achieved by using api-options `:swagger` (recommended for larger apps, keeps all configuration in on place):
+## Api-options
+
+For larger apps, it nice to be able to keep all api-level configuration in
+one place. If an api has an `:swagger` option, `swagger-routes` is configured
+with it's value and mounted before other routes and configured.
 
 ```clojure
 (defapi app
@@ -26,13 +48,38 @@ Same can be achieved by using api-options `:swagger` (recommended for larger app
 
 # Advanced
 
-All the possible api-options are described in the [source code](https://github.com/metosin/compojure-api/blob/master/src/compojure/api/swagger.clj).
+Swagger data is read from the following sources into the generated spec:
 
-See also [swagger-ui options](https://github.com/swagger-api/swagger-ui#parameters) and [a swagger spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).
+- api creation-time route & schema information, generated for you by the lib
+- Run-time extra information from the middleware passed in with the request
+- User-set custom information
+
+#### Api creation-time route & schema information
+
+Passed in automatically via request injection.
+
+#### Run-time injected information
+
+By default, the application wire-format serialization capabilities (`:produces` and `:consumes`)
+are injected in automatically by the `api` machinery.
+
+One can contribute extra arbitrary swagger-data (like swagger security definitions) to the docs via
+the `ring.swagger.middleware/wrap-swagger-data` middleware.
+
+#### User-set custom information
+
+The `swagger-routes` can be used without parameters, but one can also set any valid root-level Swagger Data with it.
+
+```clojure
+(swagger-routes)
+```
+
+##### Via api with options
 
 ```clojure
 (api
-  {:swagger
+  {:ring-swagger {:ignore-missing-mappings? true}})
+   :swagger
    {:ui "/api-docs"
     :spec "/swagger.json"
     :options {:ui {:validatorUrl nil}}
@@ -56,6 +103,48 @@ See also [swagger-ui options](https://github.com/swagger-api/swagger-ui#paramete
                   {:name "ordered", :description "Ordered routes"}
                   {:name "file", :description "File upload"}]}}}
   ...)
+```
+
+* All the possible options under `:swagger` are described in [source code] (https://github.com/metosin/compojure-api/blob/master/src/compojure/api/swagger.clj).
+
+* Ring-swagger also allows customization via `:ring-swagger` option, more [in ring-swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output).
+
+* Ring-swagger-ui can also configured from here, see [swagger-ui options](https://github.com/swagger-api/swagger-ui#parameters)
+
+* The swagger data itself is described in [the swagger spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).
+
+### Customizing Swagger output
+
+One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
+
+```clojure
+(defapi app
+  {:ring-swagger {:ignore-missing-mappings? true}})
+  (swagger-routes)
+  ...)
+```
+
+## Customizing swagger-ui
+
+If the shipped ring-swagger-ui isn't enough for you, you can exclude it from dependencies and create & package your own UI from the [sources](https://github.com/swagger-api/swagger-ui).
+
+Another option is to override the shipped files under `resources/swagger-ui`.
+Just place a custom `index.html` there and it's used instead.
+
+## Route meta-data
+
+Most in-build compojure-api restucturings contribute to generated swagger-docs. See
+Restructuring for details.
+
+## Non-documented routes
+
+Adding a `:no-doc true` meta-data on route (or context) marks it to be removed from swagger-docs
+
+```clojure
+(context "/secret" []
+  :no-doc true
+  (GET "/abba" []
+    (ok {:jabba "dabba"})))
 ```
 
 ## Validating the Swagger spec

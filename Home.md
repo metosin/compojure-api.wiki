@@ -1,4 +1,7 @@
-- [[Building Documented Apis|Building-Documented-Apis]] - The original README
+## Guides
+
+- [Compojure Wiki](https://github.com/weavejester/compojure/wiki)
+- [[Building Documented Apis|Building-Documented-Apis]]
 
 ## Specific topics
 

@@ -74,23 +74,40 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 
 ## Middleware
 
-To help with setting up custom middleware, there is a `compojure.api.core/middleware` macro:
+`compojure.api.core/middleware` is a utility macro for mounting Middleware on the path. It
+takes a vector of middleware, presented in any of the forms:
+
+* a function value, e.g. `wrap-foo`
+* a anonymous function `#(wrap-params % {:keywords true})`
+* a vector of function and it's non-handler arguments `[wrap-params {:keywords true}]`
+
+Similar to [Duct](https://github.com/weavejester/duct/wiki/Components#handlers).
 
 ```clojure
-(require '[ring.middleware.head :refer [wrap-head]])
-
 (defapi app
-  (middleware [wrap-head]
+  (middleware [wrap-head [wrap-params {:keywords true}]]
     (context "/api" []
       (GET "/ping" []
         (ok {:ping "pong"})))))
 ```
 
-TODO: `:middleware`, new options..
+There is also a restucturing for middleware, the `:middleware`. Same rules apply.
 
-## Route macros
+```clojure
+(defapi app
+  (context "/api" []
+    :middleware [wrap-foo]
+    (GET "/ping" []
+      :middleware [wrap-bar]
+      (ok {:ping "pong"}))))
+```
 
-Compojure-api wraps the [vanilla Compojure route macros](https://github.com/weavejester/compojure/wiki) in `compojure.api.core`. They can be used just like the orginials, but also define a new way of extending their behavior via restructuring.
+## Endpoint macros
+
+Compojure-api wraps the [vanilla Compojure route macros](https://github.com/weavejester/compojure/wiki) in `compojure.api.core`.
+They can be used just like the orgininals, but also define a new way of extending their behavior via restructuring.
+
+* `GET`, `POST`, `PUT`, `HEAD`, `PATCH`, `DELETE`,`OPTIONS` and `ANY`.
 
 ```clojure
 ; just like a compojure route
@@ -103,23 +120,14 @@ Compojure-api wraps the [vanilla Compojure route macros](https://github.com/weav
   :return {:result Long}
   (ok {:result (+ x y)}))
 ```
+See more details on Restucturing.
 
-## Route documentation (TODO)
+## Route documentation
 
 Compojure-api uses [Swagger](https://github.com/wordnik/swagger-core/wiki) for route documentation.
 
-To enable Swagger route documentation in your application:
-
-- Wrap your application into an `api` (or `defapi`).
-  - Add `:no-doc true` metadata to any routes you don't want to appear in the documentation
-- Add `compojure.api.swagger/swagger-routes` route to publish the swagger spec
-- **optionally** Mount `compojure.api.swagger/swagger-ui` to add the [Swagger-UI](https://github.com/metosin/ring-swagger-ui) to the web app.
-
-If the embedded (Ring-)Swagger-UI isn't enough for you, you can exclude it from dependencies and create & package your own UI from the [sources](https://github.com/swagger-api/swagger-ui):
-
-```clojure
-[metosin/compojure-api "0.20.3" :exclusions [metosin/ring-swagger-ui]]
-```
+- [[Swagger integration|Swagger-integration]]
+- [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 
 ### Sample Swagger app
 
@@ -132,71 +140,13 @@ If the embedded (Ring-)Swagger-UI isn't enough for you, you can exclude it from 
   (swagger-routes)
   (context "/api" []
     legacy-route
-    (POST "/echo" {body :body-params} (ok body))))
+    (POST "/echo" []
+      :return {:name String}
+      :body [body {:name String}]
+      (ok body))))
 ```
 
 The above sample application mounts swagger-docs to root `/` and serves the swagger-docs from `/swagger.json`.
-
-### The Swagger Docs
-
-The resulting swagger-spec data (published by the `swagger-routes`) is combined from three sources:
-- api creation-time route & schema information, generated for you by the lib
-- Run-time extra information from the middleware passed in with the request
-- User-set custom information
-
-#### Api creation-time route & schema information
-
-Passed in automatically via request injection.
-
-#### Run-time injected information
-
-By default, the application wire-format serialization capabilities (`:produces` and `:consumes`)
-are injected in automatically by the `api` machinery.
-
-One can contribute extra arbitrary swagger-data (like swagger security definitions) to the docs via
-the `ring.swagger.middleware/wrap-swagger-data` middleware.
-
-#### User-set custom information
-
-The `swagger-docs` can be used without parameters, but one can also set any valid root-level Swagger Data with it.
-
-##### With defaults:
-
-```clojure
-(swagger-routes)
-```
-
-##### With API Info and Tag descriptions set:
-
-```clojure
-(swagger-routes
-  {:data {:info {:version "1.0.0"
-                 :title "Sausages"
-                 :description "Sausage description"
-                 :termsOfService "http://helloreverb.com/terms/"
-                 :contact {:name "My API Team"
-                          :email "foo@example.com"
-                          :url "http://www.metosin.fi"}
-                 :license {:name "Eclipse Public License"
-                           :url "http://www.eclipse.org/legal/epl-v10.html"}}
-          :tags [{:name "kikka", :description "kukka"}]}})
-```
-
-See the [Swagger-spec](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md) for more details.
-
-As one might accidentally pass invalid swagger data in, you should validate the end results.
-See [wiki](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) for details.
-
-### Customizing Swagger output
-
-One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
-
-```clojure
-(defapi app
-  {:ring-swagger {:ignore-missing-mappings? true}})
-  (swagger-routes)
-  ...)
-```
 
 ### Api Validation
 
@@ -206,6 +156,7 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
 2. if the api is a swagger api (does have the `swagger-docs` mounted):
    - Ring Swagger is called to verify that all Schemas can be transformed to Swagger JSON Schemas
    - the swagger-spec endpoint is called with 200 response status
+   - the generated swagger-spec is in align to the Swagger JSON Schema
 
 ```clojure
 (require '[compojure.api.sweet :refer :all])
@@ -223,10 +174,7 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
 
 ; clojure.lang.Compiler$CompilerException: java.lang.IllegalArgumentException:
 ; don't know how to create json-type of: class compojure.api.integration_test.NonSwaggerRecord
-
 ```
-
-**TODO**: optionally [validate](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-SPEC) the swagger spec itself against the JSON Schema.
 
 ### Bi-directional routing
 
@@ -506,4 +454,4 @@ won't leak to other routes in the same context.
 
 ## Creating your own metadata handlers
 
-[Creating your own metadata handlers](https://github.com/metosin/compojure-api/wiki/Creating-your-own-metadata-handlers)
+[[Creating your own metadata handlers|Creating-your-own-metadata-handlers]]
