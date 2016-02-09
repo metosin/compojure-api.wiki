@@ -6,7 +6,7 @@ Namespace `compojure.api.sweet` is a public entry point for most of the routing 
 
 The following examples expect the following imports
 
-```clj
+```clojure
 (require '[compojure.api.sweet :refer :all])
 (require '[ring.util.http-response :refer :all])
 ```
@@ -20,7 +20,7 @@ The following examples expect the following imports
 - support for different protocols via `ring.middleware.format-params/wrap-restful-params` and `ring.middleware.format-response/wrap-restful-response`
     - default supported protocols are: `:json-kw`, `:yaml-kw`, `:edn`, `:transit-json` and `:transit-msgpack`
 - enabled protocol support is also published into Swagger docs via `ring.swagger.middleware/wrap-swagger-data`
-    
+
 All middlewares are preconfigured with good/opinionated defaults, but one can override the configurations by passing an options Map into the `api-middleware`. See [api-docs](http://metosin.github.io/compojure-api/doc/compojure.api.middleware.html#var-api-middleware) for details.
 
 ## Api
@@ -29,19 +29,19 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 
 ### Api with defaults
 
-```clj
+```clojure
 (def app
   (api
     (GET "/ping" []
       (ok {:ping "pong"}))))
-      
+
 (slurp (:body (app {:request-method :get :uri "/ping"})))
 ; => "{\"ping\":\"pong\"}"
 ```
 
 ### Api with custom options
 
-```clj
+```clojure
 (def app
   (api
    {:api {invalid-routes-fn handle-missing-routes-fn}
@@ -65,7 +65,7 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 
 `compojure.api.core/defapi` is just a shortcut for defining an api:
 
-```clj
+```clojure
 (defapi app
   (context "/api" []
     (GET "/ping" []
@@ -76,7 +76,7 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 
 To help with setting up custom middleware, there is a `compojure.api.core/middleware` macro:
 
-```clj
+```clojure
 (require '[ring.middleware.head :refer [wrap-head]])
 
 (defapi app
@@ -92,7 +92,7 @@ TODO: `:middleware`, new options..
 
 Compojure-api wraps the [vanilla Compojure route macros](https://github.com/weavejester/compojure/wiki) in `compojure.api.core`. They can be used just like the orginials, but also define a new way of extending their behavior via restructuring.
 
-```clj
+```clojure
 ; just like a compojure route
 (GET "/ping" []
   (ok {:ping "pong"}))
@@ -117,13 +117,13 @@ To enable Swagger route documentation in your application:
 
 If the embedded (Ring-)Swagger-UI isn't enough for you, you can exclude it from dependencies and create & package your own UI from the [sources](https://github.com/swagger-api/swagger-ui):
 
-```clj
+```clojure
 [metosin/compojure-api "0.20.3" :exclusions [metosin/ring-swagger-ui]]
 ```
 
 ### Sample Swagger app
 
-```clj
+```clojure
 (defroutes legacy-route
   (GET "/ping/:id" [id]
     (ok {:id id})))
@@ -155,20 +155,20 @@ are injected in automatically by the `api` machinery.
 
 One can contribute extra arbitrary swagger-data (like swagger security definitions) to the docs via
 the `ring.swagger.middleware/wrap-swagger-data` middleware.
- 
+
 #### User-set custom information
 
 The `swagger-docs` can be used without parameters, but one can also set any valid root-level Swagger Data with it.
 
 ##### With defaults:
 
-```clj
+```clojure
 (swagger-routes)
 ```
 
 ##### With API Info and Tag descriptions set:
 
-```clj
+```clojure
 (swagger-routes
   {:data {:info {:version "1.0.0"
                  :title "Sausages"
@@ -191,7 +191,7 @@ See [wiki](https://github.com/metosin/compojure-api/wiki/Validating-the-Swagger-
 
 One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
 
-```clj
+```clojure
 (defapi app
   {:ring-swagger {:ignore-missing-mappings? true}})
   (swagger-routes)
@@ -207,7 +207,7 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
    - Ring Swagger is called to verify that all Schemas can be transformed to Swagger JSON Schemas
    - the swagger-spec endpoint is called with 200 response status
 
-```clj
+```clojure
 (require '[compojure.api.sweet :refer :all])
 (require '[compojure.api.swagger :refer [validate])
 
@@ -235,7 +235,7 @@ elements as the provided parameters.
 
 Route names should be keywords. Compojure-api ensures that there are no duplicate endpoint names within an `api`, raising a `IllegalArgumentException` at compile-time if it finds multiple routes with the same name. Route name is published as `:x-name` into the Swagger docs.
 
-```clj
+```clojure
 (fact "bi-directional routing with path-parameters"
     (let [app (api
                 (GET "/lost-in/:country/:zip" []
@@ -297,7 +297,7 @@ Clojure data structure, sent to the client.
 
 One can also call `ring.swagger.schema/coerce!` manually:
 
-```clj
+```clojure
 (require '[ring.swagger.schema :refer [coerce!])
 (require '[schema.core :as s])
 
@@ -324,12 +324,12 @@ There are a number of available keys in the [meta](https://github.com/metosin/co
 
 One can also easily create one's own dispatch handlers, just add a new dispatch function to the multimethod.
 
-```clj
+```clojure
 (s/defschema User {:name s/Str
                    :sex (s/enum :male :female)
                    :address {:street s/Str
                              :zip s/Str}})
-  
+
 (POST "/echo" []
   :summary "echoes a user from a body" ; for swagger-documentation
   :body [user User]                    ; validates/coerces the body to be User-schema, assigns it to user (lexically scoped for the endpoint body) & generates the needed swagger-docs
@@ -340,10 +340,10 @@ One can also easily create one's own dispatch handlers, just add a new dispatch 
 Everything happens at compile-time, so you can macroexpand the previous to learn what happens behind the scenes.
 
 ### More about models  
-  
+
 You can also wrap models in containers (`vector` and `set`) and add descriptions:
 
-```clj
+```clojure
 (POST "/echos" []
   :return [User]
   :body [users (describe #{Users} "a set of users")]
@@ -352,7 +352,7 @@ You can also wrap models in containers (`vector` and `set`) and add descriptions
 
 Schema-predicate wrappings work too:
 
-```clj
+```clojure
 (POST "/nachos" []
   :return (s/maybe {:a s/Str})
   (ok nil))
@@ -360,7 +360,7 @@ Schema-predicate wrappings work too:
 
 And anonymous schemas:
 
-```clj
+```clojure
   (PUT "/echos" []
     :return   [{:id Long, :name String}]
     :body     [body #{{:id Long, :name String}}]
@@ -371,7 +371,7 @@ And anonymous schemas:
 
 All parameters can also be destructured using the [Plumbing](https://github.com/Prismatic/plumbing) syntax with optional type-annotations:
 
-```clj
+```clojure
 (GET "/sum" []
   :query-params [x :- Long, y :- Long]
   (ok {:total (+ x y)}))
@@ -403,7 +403,7 @@ Raw values / primitives (e.g. not sequences or maps) can be returned when a `:re
 *note* setting a `:return` value as `String` allows you to return raw strings (as JSON or whatever protocols your
 app supports), as opposed to the [Ring Spec](https://github.com/mmcgrana/ring/blob/master/SPEC#L107-L120).
 
-```clj
+```clojure
 (context "/primitives" []
 
   (GET "/plus" []
@@ -432,7 +432,7 @@ Key `:responses` takes a map of HTTP status codes to Schema definitions maps
 and gets automatic coercion for it. If a route tries to return an invalid response value,
 an `InternalServerError` is raised with the schema validation errors.
 
-```clj
+```clojure
 (GET "/" []
   :query-params [return :- (s/enum :200 :301 :403 :404)]
   :responses    {301 {:schema s/Str, :description "new place!", :headers {:location s/Str}}
@@ -449,7 +449,7 @@ an `InternalServerError` is raised with the schema validation errors.
 
 The `:return` maps the model just to the response 200, so one can also say:
 
-```clj
+```clojure
 (GET "/" []
   :query-params [return :- (s/enum :200 :403 :404)]
   :responses    {200 {:schema Total, :description "happy path"}
@@ -469,7 +469,7 @@ There is also a `:default` status code available, which stands for "all undefine
 You can either use the normal restructuring (`:query`, `:path` etc.) to get the swagger docs and
 disable the coercion with:
 
-```clj
+```clojure
 (api
   :coercion (constantly nil)
   ...
@@ -477,7 +477,7 @@ disable the coercion with:
 
 or use the `:swagger` restructuring at your route, which pushes the swagger docs for the routes:
 
-```clj
+```clojure
 (GET "/route" [q]
   :swagger {:x-name :boolean
             :operationId "echoBoolean"
@@ -498,7 +498,7 @@ Note that the middleware don't see any restructured bindings from within the rou
 They are executed inside the route so you can safely edit request etc. and the changes
 won't leak to other routes in the same context.
 
-```clj
+```clojure
  (DELETE "/user/:id" []
    :middleware [audit-support (for-roles :admin)]
    (ok {:name "Pertti"}))
