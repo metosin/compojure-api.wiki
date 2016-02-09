@@ -8,8 +8,8 @@ available consumption.
 ;; versions 0.23.0+
 (require '[ring.swagger.upload :as upload])
 
-(POST* 
-  "/upload" []
+; file is a map with :filename, :content-type, :size and :tempfile as keys
+(POST "/upload" []
   :multipart-params [file :- upload/TempFileUpload]
   :middlewares [upload/wrap-multipart-params]
   (ok (dissoc file :tempfile)))
