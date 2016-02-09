@@ -1,3 +1,4 @@
+# Restructuring
 
 Compojure-api handles the route metadata by calling the multimethod `compojure.api.meta/restructure-param` with
 metadata key as a dispatch value.
@@ -9,8 +10,8 @@ Multimethods take three parameters:
 3. accumulator map with keys
     - `:lets`, a vector of let bindings applied first before the actual body
     - `:letks`, a vector of letk bindings applied second before the actual body
-    - `:middlewares`, a vector of route specific middlewares (applied from left to right)
-    - `:parameters`, meta-data of a route (without the key & value for the current multimethod)
+    - `:middleware`, a vector of route specific middleware (applied from left to right)
+    - `:swagger`, swaggerd-data of a route (without the key & value for the current multimethod)
     - `:body`, a sequence of the actual route body
 
 .. and should return the modified accumulator. Multimethod calls are reduced to produce the final accumulator for
@@ -18,40 +19,68 @@ code generation. Defined key-value -based metadatas for routes are guaranteed to
 all the potential `let` and `letk` variable overrides can be solved by the client. Default implementation is to keep
 the key & value as a route metadata.
 
-You can add your own metadata-handlers by implementing the multimethod:
+# Example
+
+Creating your own meta-data handler for role-based security.
 
 ```clojure
-(defmethod compojure.api.meta/restructure-param :auth
-  [_ token {:keys [parameters lets body middlewares] :as acc}]
-  "Make sure the request has X-AccessToken header and that it's value is 123. Binds the value into a variable"
-  (-> acc
-      (update-in [:lets] into [{{token "x-accesstoken"} :headers} '+compojure-api-request+])
-      (assoc :body `((if (= ~token "123")
-                      (do ~@body)
-                      (ring.util.http-response/forbidden "Auth required"))))))
+(defn require-role! [required roles]
+  (if-not (seq (clojure.set/intersection required roles))
+    (ring.util.http-response/unauthorized! {:text "missing role", :required required, :roles roles})))
+
+(defmethod compojure.api.meta/restructure-param :roles [_ roles acc]
+  (update-in acc [:lets] into ['_ `(require-role! ~roles (:roles ~'+compojure-api-request+))]))
 ```
 
 Using it:
 
 ```clojure
-(GET* "/current-session" []
-  :auth token
-  (ok {:token token}))
- ```
+(GET "/admin" []
+  :roles #{:admin}
+  (ok {:message "welcome!"})))
+
+(r {:request-method :get :uri "/admin"})                    
+; => throws 401
+
+(r {:request-method :get :uri "/admin" :roles #{:admin}})
+; => ok
+```
 
 macroexpanding-1 it too see what's get generated:
 
 ```clojure
-(clojure.pprint/pprint
-  (macroexpand-1 `(GET* "/current-session" []
-                    :auth token
-                    (ok {:token token}))))
+; normal case
+(macroexpand-1
+  `(GET "/admin" []
+     (ok {:message "welcome!"})))
 
-(compojure.core/GET "/current-session" [:as +compojure-api-request+]
- (clojure.core/let [{{examples.thingie/token "x-accesstoken"} :headers} +compojure-api-request+]
-  (do
-   (if
-    (clojure.core/= examples.thingie/token "123")
-    (do (ring.util.http-response/ok {:token examples.thingie/token}))
-    (ring.util.http-response/forbidden "Auth required")))))
+; (compojure.api.routes/create
+;   "/admin"
+;   :get
+;   (compojure.api.meta/merge-parameters {})
+;   nil
+;   (compojure.core/make-route
+;     :get
+;     #clout.core.CompiledRoute{:source "/admin", :re #"/admin", :keys [], :absolute? false}
+;     (clojure.core/fn [request__14718__auto__]
+;       (compojure.core/let-request [[:as +compojure-api-request+] request__14718__auto__]
+;         (do (ring.util.http-response/ok {:message "welcome!"}))))))
+
+(macroexpand-1
+  `(GET "/admin" []
+    :roles #{:admin}
+    (ok {:message "welcome!"})))
+
+; (compojure.api.routes/create
+;   "/admin"
+;   :get
+;   (compojure.api.meta/merge-parameters {})
+;   nil
+;   (compojure.core/make-route
+;     :get
+;     #clout.core.CompiledRoute{:source "/admin", :re #"/admin", :keys [], :absolute? false}
+;     (clojure.core/fn [request__14718__auto__]
+;       (compojure.core/let-request [[:as +compojure-api-request+] request__14718__auto__]
+;         (clojure.core/let [_ (sampo.restructure/require-role! #{:admin} (:roles +compojure-api-request+))]
+;           (do (ring.util.http-response/ok {:message "welcome!"})))))))
 ```
