@@ -71,7 +71,8 @@ Vanilla Compojure routes will not produce any swagger-docs (as they do not satis
   (swagger-ui "/api-docs" 
               {:validatorUrl nil, :swagger-docs "/swagger2.json"})
   (swagger-docs "/swagger2.json"
-                {:info {:title "Swagger api"}})
+                {:basePath "/app"
+                 :info {:title "Swagger api"}})
   ...)
 ```
 
@@ -83,7 +84,8 @@ Vanilla Compojure routes will not produce any swagger-docs (as they do not satis
      {:ui "/api-docs" 
       :spec "/swagger2.json"
       :options {:ui {:validatorUrl nil}}
-      :data {:info {:title "Swagger api"}}})
+      :data {:basePath "/app"
+             :info {:title "Swagger api"}}})
   ...)
 ```
 
@@ -95,7 +97,8 @@ Vanilla Compojure routes will not produce any swagger-docs (as they do not satis
    {:ui "/api-docs"
     :spec "/swagger2.json"
     :options {:ui {:validatorUrl nil}}
-    :data {:info {:title "Swagger api"}}}
+    :data {:basePath "/app"
+           :info {:title "Swagger api"}}}
    ...)
 ``` 
 
