@@ -83,7 +83,8 @@ The `swagger-routes` can be used without parameters, but one can also set any va
    {:ui "/api-docs"
     :spec "/swagger.json"
     :options {:ui {:validatorUrl nil}}
-    :data {:info {:version "1.0.0"
+    :data {:basePath "/app"
+           :info {:version "1.0.0"
                   :title "Thingies API"
                   :description "the description"
                   :termsOfService "http://www.metosin.fi"
