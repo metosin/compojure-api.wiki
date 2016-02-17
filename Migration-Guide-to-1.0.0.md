@@ -11,7 +11,7 @@ the [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.m
 ## Update the dependency
 
 ```clj
-[metosin/compojure-api "1.0.0-RC1"]
+[metosin/compojure-api "1.0.0"]
 ```
 
 ## Convert route-macros 
