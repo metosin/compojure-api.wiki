@@ -11,6 +11,6 @@ available consumption.
 ; file is a map with :filename, :content-type, :size and :tempfile as keys
 (POST "/upload" []
   :multipart-params [file :- upload/TempFileUpload]
-  :middlewares [upload/wrap-multipart-params]
+  :middleware [upload/wrap-multipart-params]
   (ok (dissoc file :tempfile)))
 ```
