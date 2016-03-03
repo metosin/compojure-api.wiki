@@ -18,7 +18,7 @@ example to override the default case + add a custom exception type + handler for
 (defn calm-handler [^Exception e data request]
   (enhance-your-calm {:message (.getMessage e), :data data}))
 
-(defapi
+(defapi app
   {:exceptions {:handlers {:compojure.api.exception/default custom-handler
                            ::calm calm-handler}}}
   (GET "/bang" [] (throw (RuntimeException. "kosh")))
@@ -30,7 +30,7 @@ example to override the default case + add a custom exception type + handler for
 By default only `:compojure.api.exception/default` handler logs the messages. *Since 0.24.5*, to add logging to other default handlers you can use function `compojure.api.exception/with-logging`:
 
 ```clj
-(defapi
+(defapi app
   {:exceptions {:handlers {::ex/request-parsing (ex/with-logging ex/request-parsing-handler :info)
                            ::ex/response-validation (ex/with-logging ex/response-validation-handler :error)}}}
   (POST "/bang" [] (ok)))
