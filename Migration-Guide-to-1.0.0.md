@@ -29,7 +29,7 @@ Find and replace the following:
 * `context*` => `context`
 * `defroutes*` => `defroutes`
 
-**NOTE**: subroutes can be defines as normal Clojure values/functions, so you don't
+**NOTE**: subroutes can be defined as normal Clojure values/functions, so you don't
 have to use `defroutes`, just use `def` or `defn` instead:
 
 ```clj
