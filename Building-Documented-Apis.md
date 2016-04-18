@@ -340,6 +340,8 @@ All parameters can also be destructured using the [Plumbing](https://github.com/
   (ok {:total (long (Math/pow x y))})
 ```
 
+**Note:** Destructuring syntax has a restriction that the parameter names must be representable as Clojure symbols. This means that for example `x.foo` parameter is not usable with destructuring. You can instead use non `-params` versions of the restructuring handlers.
+
 ## Returning raw values
 
 Raw values / primitives (e.g. not sequences or maps) can be returned when a `:return` -metadata is set. Swagger,
