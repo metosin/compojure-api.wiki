@@ -1,6 +1,12 @@
 ## Guides
 
+If you are new to Ring/Compojure, you should check out the following guides:
+
+- [Ring wiki](https://github.com/ring-clojure/ring/wiki)
 - [Compojure Wiki](https://github.com/weavejester/compojure/wiki)
+
+The old (bloated) README, with lot's of stuff in:
+
 - [[Building Documented Apis|Building-Documented-Apis]]
 
 ## Specific topics
