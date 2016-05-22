@@ -38,28 +38,28 @@ by default, compojure-api use [ring-mock](https://github.com/weavejester/ring-mo
 ##Testing GET endpoint
 
 ```clojure
-  (testing "Test GET request to /hello?name={a-name} returns expected response"
-    (let [response (app (-> (mock/request :get  "/api/plus?x=1&y=2")))
-          body     (parse-body (:body response))]
-      (is (= (:status response) 200))
-      (is (= (:result body) 3))))
+(testing "Test GET request to /hello?name={a-name} returns expected response"
+  (let [response (app (-> (mock/request :get  "/api/plus?x=1&y=2")))
+        body     (parse-body (:body response))]
+    (is (= (:status response) 200))
+    (is (= (:result body) 3))))
 ```
 
 ##Testing POST endpoint
 
 ```clojure
 (testing "Test POST request to /echo returns expected response"
-      (let [pizza {:name "Turtle Pizza"
-                   :description "Pepperoni pizza"
-                   :size :L
-                   :origin {
-                     :country :FI
-                     :city "MyCity"}}
-            response (app (-> (mock/request :post "/api/echo")
-                              (mock/content-type "application/json")
-                              (mock/body  (cheshire/generate-string pizza))))
-            body     (parse-body (:body response))]
-        (is (= (:status response) 200))
-        (is (= body pizza)))))
+  (let [pizza {:name "Turtle Pizza"
+               :description "Pepperoni pizza"
+               :size :L
+               :origin {
+                 :country :FI
+                 :city "MyCity"}}
+        response (app (-> (mock/request :post "/api/echo")
+                          (mock/content-type "application/json")
+                          (mock/body  (cheshire/generate-string pizza))))
+        body     (parse-body (:body response))]
+    (is (= (:status response) 200))
+    (is (= body pizza)))))
 ```
 
