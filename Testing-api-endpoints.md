@@ -13,12 +13,12 @@ lein new compojure-api my-api +midje
 ##Initial Test
 After create project we get the follow test:
 
-**handler_test.clj**
+**core_test.clj**
 ```clojure
-(ns my-project.core-test
+(ns my-api.core-test
   (:require [cheshire.core :as cheshire]
             [clojure.test :refer :all]
-            [my-project.handler :refer :all]
+            [my-api.handler :refer :all]
             [ring.mock.request :as mock]))
 
 (defn parse-body [body]
