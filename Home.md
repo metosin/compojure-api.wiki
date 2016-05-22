@@ -15,6 +15,7 @@ The old (bloated) README, with lot's of stuff in:
 - [[Component integration|Component-integration]]
 - [[Exception handling|Exception-handling]]
 - [[Authentication and authorization|Authentication-and-authorization]]
+- [[Testing api endpoints|Testing-api-endpoints]]
 - [[Creating your own metadata handlers|Creating-your-own-metadata-handlers]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 - [[Resources & Liberator|Resources-and-Liberator]]
