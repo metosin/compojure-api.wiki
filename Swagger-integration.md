@@ -169,10 +169,12 @@ Build your own validation-badge endpoint.
 
 ### Compojure-api validator
 
-Great for integration tests.
+Great for integration tests. 
+
+> (Note: this was moved from `compojure.api.swagger` to `compojure.api.validator` in [this commit](https://github.com/metosin/compojure-api/commit/aa695d2b8de68e5ea2f8e8589fde7e4ffcb7c567), but the Codox API documentation doesn't reflect the update).
 
 ```clojure
-(require '[compojure.api.swagger :as swagger])
-(swagger/validate api)
+(require '[compojure.api.validator :as validator])
+(validator/validate api)
 ; => returns api or throws descriptive exception
 ```
