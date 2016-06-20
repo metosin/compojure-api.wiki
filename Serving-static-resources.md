@@ -57,19 +57,20 @@ Resources can also be served from inside the `api`. **Note**: non-api routes sho
 ### This doesn't work
 
 ```clj
-(routes
-   ;; api eagerly consumes the :body InputStream 
-   (api
+(def app
+  (routes
+    ;; api eagerly consumes the :body InputStream 
+    (api
       ;; parsed body available
       (POST "/echo" []
         :body [data {:name s/Str}]
         (ok data)))
-   ;; api sees already consumed :body InputStream
-   (api
+    ;; api sees already consumed :body InputStream
+    (api
       ;; body is nil here :(
       (POST "/echo2" []
         :body [data {:name s/Str}]
-        (ok data))))
+        (ok data)))))
 ```
 
 ### This works
