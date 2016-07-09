@@ -133,7 +133,7 @@ Inlined (as a closure):
            :handler my-plus-request-handler-with-coerced-inputs-and-outputs}}))
 ```
 
-Defined separately (bit faster):
+Predefined (bit faster):
 
 ```clj
 (def plus-resource
@@ -146,6 +146,11 @@ Defined separately (bit faster):
   :middleware [require-admin]
   plus-resource)
 ```
+
+## More examples
+
+* https://github.com/metosin/compojure-api/tree/master/examples/resources
+* https://github.com/metosin/compojure-api/tree/master/examples/reusable-resources
 
 ## Integration with Liberator
 
