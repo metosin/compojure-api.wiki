@@ -148,6 +148,29 @@ Adding a `:no-doc true` meta-data on route (or context) marks it to be removed f
     (ok {:jabba "dabba"})))
 ```
 
+### I just want the swagger-docs, without coercion
+
+You can either use the normal restructuring (`:query`, `:path` etc.) to get the swagger docs and
+disable the coercion with:
+
+```clojure
+(api
+  {:coercion (constantly nil)}
+  ...
+```
+
+or use the `:swagger` restructuring at your route, which pushes the swagger docs for the routes:
+
+```clojure
+(GET "/route" [q]
+  :swagger {:x-name :boolean
+            :operationId "echoBoolean"
+            :description "Echoes a boolean"
+            :parameters {:query {:q s/Bool}}}
+  ;; q might be anything here.
+  (ok {:q q}))
+```
+
 ## Validating the Swagger spec
 
 As one can pass arbitrary data to swagger, it's good to validate the end results. Swagger 2.0 has a [JSON Schema](https://github.com/reverb/swagger-spec/blob/master/schemas/v2.0/schema.json) to validate the results against. This can be done in several ways:
