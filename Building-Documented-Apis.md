@@ -235,7 +235,7 @@ As the coercion function takes in the ring-request, one can select a coercion ma
 format or any other header. The plan is to provide extendable protocol-based coercion out-of-the-box (Transit doesn't
 need any coercion, XML requires some extra love with sequences). Stay tuned.
 
-Examples of overriding the default coercion can found in the [the tests](../../blob/master/test/compojure/api/coercion_test.clj).
+Examples of overriding the default coercion can found in the [the tests](../blob/master/test/compojure/api/coercion_test.clj).
 
 All coercion code uses `ring.swagger.schema/coerce!` internally, which throws managed exceptions when a value
 can't be coerced. The `api-middleware` catches these exceptions and returns the validation error as a serializable
