@@ -151,15 +151,28 @@ Adding a `:no-doc true` meta-data on route (or context) marks it to be removed f
 ### I just want the swagger-docs, without coercion
 
 You can either use the normal restructuring (`:query`, `:path` etc.) to get the swagger docs and
-disable the coercion with:
+disable the coercion by setting the `:coercion` to `nil` for the whole api, to a context or to an
+individual endpoint. 
+
+#### whole api
 
 ```clojure
 (api
-  {:coercion (constantly nil)}
+  {:coercion nil}
   ...
 ```
 
-or use the `:swagger` restructuring at your route, which pushes the swagger docs for the routes:
+#### to a single endpoint
+
+```clojure
+(POST "/echo-no-validation" []
+  :coercion nil
+  :return {:x s/Int}
+  :body [data {:x s/Int}]
+  (ok data))
+```
+
+You can also use the `:swagger` metadata at your route, which pushes the swagger docs for the routes, without doing any destructuring for the request.
 
 ```clojure
 (GET "/route" [q]
