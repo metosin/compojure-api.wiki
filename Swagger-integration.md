@@ -154,7 +154,7 @@ You can either use the normal restructuring (`:query`, `:path` etc.) to get the 
 disable the coercion by setting the `:coercion` to `nil` for the whole api, to a context or to an
 individual endpoint. 
 
-#### whole api
+#### The whole api
 
 ```clojure
 (api
@@ -162,7 +162,18 @@ individual endpoint.
   ...
 ```
 
-#### to a single endpoint
+#### A context
+
+```clojure
+(context "/no-validation" []
+  :coercion nil
+  (POST "/echo" []
+    :return {:x s/Int}
+    :body [data {:x s/Int}]
+    (ok data)))
+```
+
+#### A single endpoint
 
 ```clojure
 (POST "/echo-no-validation" []
@@ -172,7 +183,9 @@ individual endpoint.
   (ok data))
 ```
 
-You can also use the `:swagger` metadata at your route, which pushes the swagger docs for the routes, without doing any destructuring for the request.
+#### Just data
+
+You can also use the `:swagger` metadata at your route, which pushes the swagger docs for the routes, without doing any destructuring of the request.
 
 ```clojure
 (GET "/route" [q]
