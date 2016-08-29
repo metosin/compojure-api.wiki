@@ -37,7 +37,7 @@ At api creation time, the route-tree is walked and the reverse-route tree is gen
 ;  ["/api/mortem" :post {:summary "oh, well"}]]
 ```
 
-(Reverse-)routing information is injected into the request by the `api` and thus available for all api-routes at runtime. Handlers can use this for the reverse routing using the `:path-for` function.
+(Reverse-)routing information is injected into the request by the `api` and thus available for all api-routes at runtime. Handlers can use this for the reverse routing using the `path-for` macro (or `compojure.api.routes/path-for*` function).
 
 ```clj
 (def app
