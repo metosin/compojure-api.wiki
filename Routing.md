@@ -1,5 +1,3 @@
-# Routing
-
 Compojure-api uses [Compojure for routing](https://github.com/weavejester/compojure/wiki).
 
 The big difference is, that all compojure-api route functions & macros return `compojure.api.routes/Route`-records which can both act as normal ring handlers (e.g. can be called with request to produce an response) and they satisfy the `compojure.api.routes/Routing` protocol for collecting the route information.
