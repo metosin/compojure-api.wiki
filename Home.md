@@ -11,6 +11,7 @@ The old (bloated) README, with lot's of stuff in:
 
 ## Specific topics
 
+- [[Routing|Routing]]
 - [[Swagger integration|Swagger-integration]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 - [[Validation and coercion|Validation-and-coercion]]
