@@ -37,7 +37,22 @@ At api creation time, the route-tree is walked and the reverse-route tree is gen
 ;  ["/api/mortem" :post {:summary "oh, well"}]]
 ```
 
-Route information is injected into the request by the `api` and thus available for all api-routes at runtime. If the api routes contain routes, which do not satify the `Routing` protocol (e.g. normal ring/compojure functions), an callback-function `[:api :invalid-routes-fn]` is called. By default, an warning is logged. At runtime, everything works as expected.
+(Reverse-)routing information is injected into the request by the `api` and thus available for all api-routes at runtime. Handlers can use this for the reverse routing using the `:path-for` function.
+
+```clj
+(def app
+  (api
+    (GET "/pong" []
+      :name ::pong
+      (ok))
+    (GET "/ping" []
+      (temporary-redirect (path-for ::pong)))))
+
+(app {:request-method :get, :uri "/ping"})
+; {:status 307, :headers {"Location" "/pong"}, :body ""}
+```
+
+If the api routes contain routes, which do not satify the `Routing` protocol (e.g. normal ring/compojure functions), an callback-function `[:api :invalid-routes-fn]` is called. By default, an warning is logged. At runtime, everything works as expected.
 
 ## Mixing compojure-api with vanilla ring handlers
 
