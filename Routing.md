@@ -54,6 +54,8 @@ At api creation time, the route-tree is walked and the reverse-route tree is gen
 ; {:status 307, :headers {"Location" "/pong"}, :body ""}
 ```
 
+## Undocumented routes
+
 If the api routes contain routes, which do not satisfy the `Routing` protocol (e.g. normal ring/compojure functions), an callback-function `[:api :invalid-routes-fn]` is called. By default, an warning is logged. At runtime, everything works as expected.
 
 ## Mixing compojure-api with vanilla ring handlers
