@@ -20,13 +20,13 @@ mounted to `/` and the spec is generated to `/swagger.json`.
 **Note** `swagger-docs` and `swagger-ui` are not part of the public api since 1.0.0. Use `swagger-routes` instead.
 
 ```clojure
-(defapi app
+(api
   (swagger-routes)
   (GET "/ping" []
     (ok {:message "pong"})))
 
 ; same as
-(defapi app
+(api
   (swagger-routes
     {:ui "/", :spec "/swagger.json"})
   (GET "/ping" []
@@ -40,7 +40,7 @@ one place. If an api has an `:swagger` option, `swagger-routes` is configured
 with it's value and mounted before other routes and configured.
 
 ```clojure
-(defapi app
+(api
   {:swagger {:ui "/", :spec "/swagger.json"}}
   (GET "/ping" []
     (ok {:message "pong"})))
@@ -114,12 +114,27 @@ The `swagger-routes` can be used without parameters, but one can also set any va
 
 * The swagger data itself is described in [the swagger spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).
 
+### Authentication & Authorization
+
+Example to enable header-based (`x-apikey`) authentication for the swagger-ui:
+
+```clj
+(api
+  {:swagger 
+   {:data 
+    {:securityDefinitions 
+     {:api_key 
+      {:type "apiKey"
+       :name "x-apikey"
+       :in "header"}}}}}
+  ...)
+
 ### Customizing Swagger output
 
 One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
 
 ```clojure
-(defapi app
+(api
   {:ring-swagger {:ignore-missing-mappings? true}})
   (swagger-routes)
   ...)
