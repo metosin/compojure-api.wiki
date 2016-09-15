@@ -128,6 +128,7 @@ Example to enable header-based (`x-apikey`) authentication for the swagger-ui:
        :name "x-apikey"
        :in "header"}}}}}
   ...)
+```
 
 ### Customizing Swagger output
 
