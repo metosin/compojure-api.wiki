@@ -1,6 +1,6 @@
 # TODO: rewrite
 
-Input and output schemas are by default coerced automatically using a schema coercion matcher linked to a certail coercion type. There are three types of coercion and currently two different coercion matchers available (from Ring-Swagger).
+Input and output schemas are by default coerced automatically using a schema coercion matcher linked to a certain coercion type. There are three types of coercion and currently two different coercion matchers available (from Ring-Swagger).
 
 | type       | default coercion matcher        | used with
 |------------|---------------------------------|--------------------------------------------
