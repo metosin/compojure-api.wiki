@@ -116,6 +116,18 @@ The `swagger-routes` can be used without parameters, but one can also set any va
 
 ### Authentication & Authorization
 
+Example to enable HTTP Basic Auth for the swagger-ui:
+
+```clj
+(api
+  {:swagger 
+   {:data 
+    {:securityDefinitions 
+     {:login 
+      {:type "basic"}}}}}
+  ...)
+```
+
 Example to enable header-based (`x-apikey`) authentication for the swagger-ui:
 
 ```clj
