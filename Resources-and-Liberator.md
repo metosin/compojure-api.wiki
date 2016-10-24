@@ -156,6 +156,7 @@ Predefined (bit faster):
 
 * set the Liberator resource as top-level handler
 * return raw responses to enable response coercion via `:as-response` or `ring-response`, see the [guide](http://clojure-liberator.github.io/liberator/doc/representations.html)
+* read the coerced parameters from the liberator context: `(get-in ctx [:request :body-parameters])`
 * optionally disable coercion on resource just to get just swagger-docs
 
 ```clj
