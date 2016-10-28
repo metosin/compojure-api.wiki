@@ -18,6 +18,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 - [[Middleware]]
 - [[Working with Schemas]]
 - [[Routing|Routing]]
+- [[Going Async]]
 - [[Swagger integration|Swagger-integration]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 - [[Validation and coercion|Validation-and-coercion]]
