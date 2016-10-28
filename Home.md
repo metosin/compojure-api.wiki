@@ -15,6 +15,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 - [[Tutorial]]
 - [[Apis & options]]
 - [[Endpoints]]
+- [[Middleware]]
 - [[Working with Schemas]]
 - [[Routing|Routing]]
 - [[Swagger integration|Swagger-integration]]
