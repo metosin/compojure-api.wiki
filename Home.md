@@ -5,12 +5,17 @@ If you are new to Ring/Compojure, you should check out the following guides:
 - [Ring wiki](https://github.com/ring-clojure/ring/wiki)
 - [Compojure Wiki](https://github.com/weavejester/compojure/wiki)
 
-The old (bloated) README, with lot's of stuff in:
+The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pages here):
 
 - [[Building Documented Apis|Building-Documented-Apis]]
 
 ## Specific topics
 
+- [[Quick Intro]]
+- [[Tutorial]]
+- [[Apis & options]]
+- [[Endpoints]]
+- [[Working with Schemas]]
 - [[Routing|Routing]]
 - [[Swagger integration|Swagger-integration]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
