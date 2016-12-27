@@ -10,12 +10,10 @@ The big difference is, that all compojure-api route functions & macros return `c
     (ok {:result (inc x)})))
 
 inc-route    
-; #Route{:path "/inc",
-;        :method :get,
-;        :info {:parameters {:query {Keyword Any, :x Int}},
-;               :responses {200 {:schema {:result Int}, :description ""}}},
-;        :childs nil,
-;        :handler #function[compojure.core/wrap-routes/fn--19752]}
+; #Route{:path "/inc"
+;        :method :get
+;        :info {:parameters {:query {Keyword Any, :x Int}}
+;               :responses {200 {:schema {:result Int}, :description ""}}}}
 
 (inc-route {:request-method :get, :uri "/inc" :query-params {}})
 ; CompilerException clojure.lang.ExceptionInfo: Request validation failed: {:x missing-required-key}
@@ -24,7 +22,7 @@ inc-route
 ; {:status 200, :headers {}, :body {:result 2}, :compojure.api.meta/serializable? true}
 ```
 
-At api creation time, the route-tree is walked and the reverse-route tree is generated - to be used both for swagger-docs & for bi-directional routing.
+At api creation time, the route-tree is walked and the reverse-route tree is generated - to be used both for swagger-docs & for bi-directional routing. To resolve the route-tree manually, you can call `get-routes`.
 
 ```clj
 (compojure.api.routes/get-routes
