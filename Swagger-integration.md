@@ -162,8 +162,24 @@ Just place a custom `index.html` there and it's used instead.
 
 ## Route meta-data
 
-Most in-build compojure-api restucturings contribute to generated swagger-docs. See
-Restructuring for details.
+Most in-build compojure-api restucturing also contribute to generated swagger-docs.
+See [[Endpoints]] for details. 
+
+### Sample documented endpoint
+
+```clj
+(GET "/plus" []
+  :return Long
+  :query-params [x :- (describe Long "description")
+                 {y :- Long 1}]
+  :summary "x+y with query-parameters. y defaults to 1."
+  (ok {:total (+ x y)}))
+; #Route{:path "/plus",
+;        :method :get,
+;        :info {:responses {200 {:schema java.lang.Long, :description ""}},
+;               :parameters {:query {Keyword Any, :x java.lang.Long, #schema.core.OptionalKey{:k :y} java.lang.Long}},
+;               :summary "x+y with query-parameters. y defaults to 1."}}
+```
 
 ## Non-documented routes
 
