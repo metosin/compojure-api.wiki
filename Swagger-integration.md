@@ -195,7 +195,7 @@ Adding a `:no-doc true` meta-data on route (or context) marks it to be removed f
 ### I just want the swagger-docs, without coercion
 
 You can either use the normal restructuring (`:query`, `:path` etc.) to get the swagger docs and
-disable the coercion by setting the `:coercion` to `nil` for the whole api, to a context or to an
+disable the coercion by setting the `:coercion` to `nil` for the whole api, for a context, or for an
 individual endpoint. 
 
 #### The whole api
