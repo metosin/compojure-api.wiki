@@ -11,7 +11,7 @@ lein new compojure-api my-api +midje
 ```
 
 ##Initial Test
-After create project we get the follow test:
+After creating the project we get the follow test:
 
 **core_test.clj**
 ```clojure
