@@ -16,9 +16,21 @@ One can override the default coercion behavior by providing a coercion function 
 
 As the coercion function takes in the ring-request, one can select a coercion matcher based on the user-selected wire
 format or any other header. The plan is to provide extendable protocol-based coercion out-of-the-box (Transit doesn't
-need any coercion, XML requires some extra love with sequences). Stay tuned.
+need any coercion, XML requires some extra love with sequences). [Stay tuned](https://github.com/metosin/compojure-api/issues/266).
 
 Examples of overriding the default coercion can found in the [the tests](../blob/master/test/compojure/api/coercion_test.clj).
+
+Example of turning off the default coercion but leaving all schema validations in place:
+
+```clj
+(compojure.api.sweet/api
+  {:coercion (fn validation-only [_request]
+                (fn [_coercion-type]
+                  (fn [_schema]
+                    nil)))
+  ,,,}
+  ,,,)
+```
 
 All coercion code uses `ring.swagger.schema/coerce!` internally, which throws managed exceptions when a value
 can't be coerced. The `api-middleware` catches these exceptions and returns the validation error as a serializable
