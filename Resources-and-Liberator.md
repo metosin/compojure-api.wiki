@@ -33,7 +33,7 @@ Resources are routed with `context`.
 
 ```clj
 (defn resource
-  "Creates a nested compojure-api Route from enchanced ring-swagger operations map and options.
+  "Creates a nested compojure-api Route from enhanced ring-swagger operations map and options.
   By default, applies both request- and response-coercion based on those definitions.
 
   Options:
@@ -43,7 +43,7 @@ Resources are routed with `context`.
                         Setting value to `(constantly nil)` disables both request- &
                         response coercion. See tests and wiki for details.
 
-  Enchancements to ring-swagger operations map:
+  Enhancements to ring-swagger operations map:
 
   1) :parameters use ring request keys (query-params, path-params, ...) instead of
   swagger-params (query, path, ...). This keeps things simple as ring keys are used in
