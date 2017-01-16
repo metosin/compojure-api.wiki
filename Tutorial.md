@@ -60,3 +60,11 @@ Let's open up `handler.clj` in our editor and take a look at what we start off w
 ```
 
 That's a lot of stuff, and a good starting example in and of itself. We can see already an example of a lot of the stuff `compojure-api` can do. You can see, for instance, the `Pizza` schema, which we've used to define both an incoming and outgoing query schema for out `/echo` path.
+
+Let's see how this all works. In your shell, run the following command to fire up the server: 
+
+```
+lein ring server
+```
+
+Once it's started, it should open up a browser tab right to the Swagger docs, but if not, you can go to [http://localhost:3000/index.html](http://localhost:3000/index.html) in your browser. 
