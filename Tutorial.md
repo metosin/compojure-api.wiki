@@ -1,4 +1,4 @@
-compojure-api provides a powerful and easy to use way to build web APIs declaratively, with all kinds of fun stuff for free, like interactive Swagger documentation for testing your APIs. We're going to get started by building a simple API for rolling dice on the internet. 
+compojure-api provides a powerful and easy to use way to build web APIs declaratively, with all kinds of fun stuff for free, like Schema validation and interactive Swagger docs. We're going to get started by building a simple API for rolling dice on the internet. 
 
 ### Getting Started
 
@@ -58,3 +58,5 @@ Let's open up `handler.clj` in our editor and take a look at what we start off w
         :summary "echoes a Pizza"
         (ok pizza)))))
 ```
+
+That's a lot of stuff, and a good starting example in and of itself. We can see already an example of a lot of the stuff `compojure-api` can do. You can see, for instance, the `Pizza` schema, which we've used to define both an incoming and outgoing query schema for out `/echo` path.
