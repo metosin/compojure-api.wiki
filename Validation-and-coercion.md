@@ -22,7 +22,7 @@ Input and output schemas are by default coerced automatically using a schema coe
 
 ### Defaults as code:
 
-```clj
+```clojure
 (def default-coercion-options
   {:body {:default (constantly nil)
           :formats {"application/json" json-coercion-matcher
@@ -35,7 +35,7 @@ Input and output schemas are by default coerced automatically using a schema coe
 
 ## Examples of `coercion`:
 
-```clj
+```clojure
 (require '[compojure.api.middleware :as mw])
 
 ;; create (with defaults)
@@ -79,7 +79,7 @@ nil
 * See [the tests](../blob/master/test/compojure/api/coercion_test.clj)
 * Example of turning off the default coercion but leaving all schema validations in place:
 
-```clj
+```clojure
 (compojure.api.sweet/api
   {:coercion (fn validation-only [_request]
                 (fn [_coercion-type]
