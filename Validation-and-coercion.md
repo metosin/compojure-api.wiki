@@ -1,26 +1,83 @@
-# TODO: rewrite
+Input and output schemas are by default coerced automatically using a schema coercion matcher based on the parameter type and request/response format. Ring-swagger is used as a coercion backend. Coercion can be customized either `api`, `context` or endpoint -level.
 
-Input and output schemas are by default coerced automatically using a schema coercion matcher linked to a certain coercion type. There are three types of coercion and currently two different coercion matchers available (from Ring-Swagger).
+* coercion is a function of `request => coercion-type => schema-matcher`
+* if coercion fails, an typed Exception is thrown and caught by a default middleware and turned into a http response
+  * see [[Exception handling|Exception-handling]] how to configure what happens
+* coercion can be set at `api`, `context` or endpoint-level via the `:coercion` option.
+* coercion helpers are in `compojure.api.middleware`:
+  * `string-coercion-matcher` (from string -> Clojure)
+  * `json-coercion-matcher` (from JSON -> Clojure)
+  * `create-coercion` & `default-coercion-options` to easily configure stuff
+* user negotiated format information by [Muuntaja](https://github.com/metosin/muuntaja#request) is provided at runtime to determine the request/response body format
+* the following default coercions are applied:
 
-| type       | default coercion matcher        | used with
-|------------|---------------------------------|--------------------------------------------
-|`:body`     | `json-schema-coercion-matcher`  | request body
-|`:string`   | `query-schema-coercion-matcher` | query, path, header and form parameters
-|`:response` | `json-schema-coercion-matcher`  | response body
+| Format | Request | Response |
+| --------|:-------:|:------------:|
+| `application/edn` | validate | validate |
+| `application/transit+json` | validate | validate |
+| `application/transit+msgpack` | validate | validate |
+| `application/json` | `json-coercion-matcher` | validate |
+| `application/msgpack` | `json-coercion-matcher` | validate |
+| `application/x-yaml` | `json-coercion-matcher` | validate |
 
-One can override the default coercion behavior by providing a coercion function of type
-`ring-request->coercion-type->coercion-matcher` either by:
+### Defaults as code:
 
-1. api-middleware option `:coercion`
-2. route-level restructuring `:coercion`
+```clj
+(def default-coercion-options
+  {:body {:default (constantly nil)
+          :formats {"application/json" json-coercion-matcher
+                    "application/msgpack" json-coercion-matcher
+                    "application/x-yaml" json-coercion-matcher}}
+   :string string-coercion-matcher
+   :response {:default (constantly nil)
+              :formats {}}})
+```
 
-As the coercion function takes in the ring-request, one can select a coercion matcher based on the user-selected wire
-format or any other header. The plan is to provide extendable protocol-based coercion out-of-the-box (Transit doesn't
-need any coercion, XML requires some extra love with sequences). [Stay tuned](https://github.com/metosin/compojure-api/issues/266).
+## Examples of `coercion`:
 
-Examples of overriding the default coercion can found in the [the tests](../blob/master/test/compojure/api/coercion_test.clj).
+```clj
+(require '[compojure.api.middleware :as mw])
 
-Example of turning off the default coercion but leaving all schema validations in place:
+;; create (with defaults)
+(mw/create-coercion)
+(mw/create-coercion mw/default-coercion-options)
+
+;; no response coercion
+(mw/create-coercion (dissoc mw/default-coercion-options :response)
+
+;; disable all coercion
+nil
+(mw/create-coercion nil)
+```
+
+### Example usage
+
+```clojure
+(def no-response-coercion
+  (mw/create-coercion (dissoc mw/default-coercion-options :response))
+
+;; at api level
+(api
+  {:coercion no-response-coercion}
+  ...)
+
+;; at context level
+(api
+  (context "/coercion" []
+    :coercion no-response-coercion
+    ...))
+
+;; at endpoints
+(api
+  (GET "/coercion" []
+    :coercion no-response-coercion
+    ...))
+```
+
+### Examples
+
+* See [the tests](../blob/master/test/compojure/api/coercion_test.clj)
+* Example of turning off the default coercion but leaving all schema validations in place:
 
 ```clj
 (compojure.api.sweet/api
@@ -30,24 +87,4 @@ Example of turning off the default coercion but leaving all schema validations i
                     nil)))
   ,,,}
   ,,,)
-```
-
-All coercion code uses `ring.swagger.schema/coerce!` internally, which throws managed exceptions when a value
-can't be coerced. The `api-middleware` catches these exceptions and returns the validation error as a serializable
-Clojure data structure, sent to the client.
-
-One can also call `ring.swagger.schema/coerce!` manually:
-
-```clojure
-(require '[ring.swagger.schema :refer [coerce!])
-(require '[schema.core :as s])
-
-(s/defschema Thingie {:id Long
-                      :tag (s/enum :kikka :kukka)})
-
-(coerce! Thingie {:id 123, :tag "kikka"})
-; => {:id 123 :tag :kikka}
-
-(coerce! Thingie {:id 123, :tags "kakka"})
-; => ExceptionInfo throw+: {:type :ring.swagger.schema/validation, :error {:tags disallowed-key, :tag missing-required-key}}  ring.swagger.schema/coerce! (schema.clj:88)
 ```
