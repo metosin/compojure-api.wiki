@@ -13,6 +13,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 
 - [[Quick Intro]]
 - [[Tutorial]]
+- [[Inline Help]]
 - [[Apis & options]]
 - [[Endpoints]]
 - [[Routing|Routing]]
