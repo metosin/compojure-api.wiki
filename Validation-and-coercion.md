@@ -1,3 +1,5 @@
+**Changed in 1.2.0**
+
 Input and output schemas are by default coerced automatically using a schema coercion matcher based on the parameter type and request/response format. Ring-swagger is used as a coercion backend. Coercion can be customized either `api`, `context` or endpoint -level.
 
 * coercion is a function of `request => coercion-type => schema-matcher`
