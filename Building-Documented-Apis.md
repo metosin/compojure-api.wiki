@@ -77,7 +77,7 @@ takes a vector of middleware, presented in any of the forms:
 
 * a function value, e.g. `wrap-foo`
 * a anonymous function `#(wrap-params % {:keywords true})`
-* a vector of function and it's non-handler arguments `[wrap-params {:keywords true}]`
+* a vector of function and its non-handler arguments `[wrap-params {:keywords true}]`
 
 Similar to [Duct](https://github.com/weavejester/duct/wiki/Components#handlers).
 
@@ -176,8 +176,7 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
 
 ### Bi-directional routing
 
-Inspired by the awesome [bidi](https://github.com/juxt/bidi), Compojure-api also supports bi-directional routing. Routes can be attached with a `:name` and other endpoints can refer to them via `path-for` macro (or `path-for*` function). `path-for` takes the route-name and optionally a map of path-parameters needed to construct the full route. Normal ring-swagger path-parameter serialization is used, so one can use all supported Schema
-elements as the provided parameters.
+Inspired by the awesome [bidi](https://github.com/juxt/bidi), Compojure-api also supports bi-directional routing. Routes can be attached with a `:name` and other endpoints can refer to them via `path-for` macro (or `path-for*` function). `path-for` takes the route-name and optionally a map of path-parameters needed to construct the full route. Normal ring-swagger path-parameter serialization is used, so one can use all supported Schema elements as the provided parameters.
 
 Route names should be keywords. Compojure-api ensures that there are no duplicate endpoint names within an `api`, raising a `IllegalArgumentException` at compile-time if it finds multiple routes with the same name. Route name is published as `:x-name` into the Swagger docs.
 
