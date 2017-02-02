@@ -36,7 +36,7 @@ mounted to `/` and the spec is generated to `/swagger.json`.
 ## Api-options
 
 For larger apps, it's nice to be able to keep all api-level configuration in
-one place. If an api has an `:swagger` option, `swagger-routes` is configured
+one place. If an api has a `:swagger` option, `swagger-routes` is configured
 with its value and mounted before other routes and configured.
 
 ```clojure
