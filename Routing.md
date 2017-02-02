@@ -53,18 +53,18 @@ Routes can have a (preferably qualified) keyword `:name`. When an `api` is creat
         (ok {:id id}))
 
       ;; reverse routing via a macro
-      (GET "/ping" []
+      (GET "/ping1" []
         (temporary-redirect (routes/path-for ::pong {:id 1})))
 
       ;; reverse routing via function
       (GET "/ping2" request
-        (temporary-redirect (routes/path-for* ::pong request {:id 1}))))))
+        (temporary-redirect (routes/path-for* ::pong request {:id 2}))))))
 
-(app {:request-method :get, :uri "/api/ping"})
+(app {:request-method :get, :uri "/api/ping1"})
 ; {:status 307, :headers {"Location" "/api/pong/1"}, :body ""}
 
 (app {:request-method :get, :uri "/api/ping2"})
-; {:status 307, :headers {"Location" "/api/pong/1"}, :body ""}
+; {:status 307, :headers {"Location" "/api/pong/2"}, :body ""}
 ```
 
 ## Undocumented routes
