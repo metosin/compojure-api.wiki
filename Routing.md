@@ -40,17 +40,30 @@ At api creation time, the route-tree is walked and the reverse-route tree is gen
 Routes can have a (preferably qualified) keyword `:name`. When an `api` is created, a reverse route tree is created from it's subroutes and the routing table is injected into the request. One can get a full string path to a route by caling `compojure.api.routes/path-for*` with the request, route name and optionally path-parameters as a map. There is also a helper macro `compojure.api.routes/path-for` which reads the request from lexical scope bindings. It is only available in the http endpoint macros (`GET`, `POST` etc.). Path parameters are written into Strings using standard JSON decoding.
 
 ```clj
+(require '[compojure.api.routes :as routes])
+
 (def app
   (api
     (context "/api" []
+
+      ;; a named route
       (GET "/pong/:id" []
         :path-params [id :- s/Int]
         :name ::pong
-        (ok))
+        (ok {:id id}))
+
+      ;; reverse routing via a macro
       (GET "/ping" []
-        (temporary-redirect (path-for ::pong {:id 1}))))))
+        (temporary-redirect (routes/path-for ::pong {:id 1})))
+
+      ;; reverse routing via function
+      (GET "/ping2" request
+        (temporary-redirect (routes/path-for* ::pong request {:id 1}))))))
 
 (app {:request-method :get, :uri "/api/ping"})
+; {:status 307, :headers {"Location" "/api/pong/1"}, :body ""}
+
+(app {:request-method :get, :uri "/api/ping2"})
 ; {:status 307, :headers {"Location" "/api/pong/1"}, :body ""}
 ```
 
