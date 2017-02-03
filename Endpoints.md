@@ -59,7 +59,7 @@ Both `context` and all endpoint macros can have a extra restructuring map (or pa
   (ok {:ping "pong"}))
 ```
 
-A more useful example, with typed & automatically coerced query-parameters and response, producing also relevand swagger-docs.
+A more useful example, with typed & automatically coerced query-parameters and response, producing also relevant swagger-docs.
 
 ```clj
 (GET "/plus" []
