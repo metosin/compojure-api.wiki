@@ -73,10 +73,10 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 ## Middleware
 
 `compojure.api.core/middleware` is a utility macro for mounting Middleware on the path. It
-takes a vector of middleware, presented in any of the forms:
+takes a vector of middleware, presented in any of these forms:
 
 * a function value, e.g. `wrap-foo`
-* a anonymous function `#(wrap-params % {:keywords true})`
+* an anonymous function `#(wrap-params % {:keywords true})`
 * a vector of function and its non-handler arguments `[wrap-params {:keywords true}]`
 
 Similar to [Duct](https://github.com/weavejester/duct/wiki/Components#handlers).
