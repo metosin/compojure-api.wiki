@@ -150,7 +150,7 @@ The above sample application mounts swagger-docs to root `/` and serves the swag
 
 To ensure that your API is valid, one can call `compojure.api.swagger/validate`. It takes the api (the ring handler returned by `api` or `defapi`) as an parameter and returns the api or throws an Exception. The validation does the following:
 
-1. if the api is not a swagger api (does not the `swagger-docs` mounted) and compiles, it's valid
+1. if the api is not a swagger api (does not have the `swagger-docs` mounted) and compiles, it's valid
 2. if the api is a swagger api (does have the `swagger-docs` mounted):
    - Ring Swagger is called to verify that all Schemas can be transformed to Swagger JSON Schemas
    - the swagger-spec endpoint is called with 200 response status
