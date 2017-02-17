@@ -148,7 +148,7 @@ The above sample application mounts swagger-docs to root `/` and serves the swag
 
 ### Api Validation
 
-To ensure that your API is valid, one can call `compojure.api.swagger/validate`. It takes the api (the ring handler returned by `api` or `defapi`) as an parameter and returns the api or throws an Exception. The validation does the following:
+To ensure that your API is valid, one can call `compojure.api.validator/validate`. It takes the api (the ring handler returned by `api` or `defapi`) as an parameter and returns the api or throws an Exception. The validation does the following:
 
 1. if the api is not a swagger api (does not have the `swagger-docs` mounted) and compiles, it's valid
 2. if the api is a swagger api (does have the `swagger-docs` mounted):
@@ -158,7 +158,7 @@ To ensure that your API is valid, one can call `compojure.api.swagger/validate`.
 
 ```clojure
 (require '[compojure.api.sweet :refer :all])
-(require '[compojure.api.swagger :refer [validate])
+(require '[compojure.api.validator :refer [validate])
 
 (defrecord NonSwaggerRecord [data])
 
