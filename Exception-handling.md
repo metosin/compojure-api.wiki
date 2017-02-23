@@ -1,11 +1,11 @@
 All exceptions should be handled gracefully. Compojure-api ships with customizable exception handling with working
-defaults. Customization is done via `api` or `api-middleware` options - which delegate actual processing to `compojure.api.middleware/wrap-exceptions` doing the actual work. It catches all thrown exceptions and selects a custom handler based on:
+defaults. Customization is done via `api` or `api-middleware` options - which delegate actual processing to `compojure.api.middleware/wrap-exceptions` doing the actual work. It catches all thrown exceptions and selects a custom handler based on the first match of:
 
-1) exception `ex-data` key `:type`
-2) exception class
-3) exception parent classes
+1. exception `ex-data` key `:type`
+2. exception class
+3. exception parent classes
 
-If none of the above matches, `:compojure.api.exception/default` type is used. 
+If none of the above matches, `:compojure.api.exception/default` type is used.
 
 Exception handlers are 3-arity functions, getting the exception, ex-data and request as arguments. Below are the default type definitions and default handling:
 
