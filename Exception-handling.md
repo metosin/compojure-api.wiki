@@ -1,6 +1,13 @@
 All exceptions should be handled gracefully. Compojure-api ships with customizable exception handling with working
-defaults. Customization is done via `api` or `api-middleware` options - which delegate actual processing to `compojure.api.middleware/wrap-exceptions` doing the actual work. It catches all thrown exceptions and selects a custom handler based on the thrown exception `ex-data` or Slingshot value of key `:type`. If an exception doesn't have ex-data (e.g. legacy Java Exceptions), `:compojure.api.exception/default` type is used. Exception handlers are 3-arity functions, getting the exception,
-ex-data and request as arguments. Below are the default type definitions and default handling:
+defaults. Customization is done via `api` or `api-middleware` options - which delegate actual processing to `compojure.api.middleware/wrap-exceptions` doing the actual work. It catches all thrown exceptions and selects a custom handler based on:
+
+1) exception `ex-data` key `:type`
+2) exception class
+3) exception parent classes
+
+If none of the above matches, `:compojure.api.exception/default` type is used. 
+
+Exception handlers are 3-arity functions, getting the exception, ex-data and request as arguments. Below are the default type definitions and default handling:
 
 | type                                          | what                                | default
 |-----------------------------------------------|-------------------------------------|---------
@@ -15,13 +22,18 @@ example to override the default case + add a custom exception type + handler for
 (defn custom-handler [^Exception e data request]
   (internal-server-error {:message (.getMessage e)}))
 
+(defn sql-exception-handler [^Exception e data request]
+  (internal-server-error {:message (.getMessage e), :data data, :type :database}))
+
 (defn calm-handler [^Exception e data request]
   (enhance-your-calm {:message (.getMessage e), :data data}))
 
 (defapi app
   {:exceptions {:handlers {:compojure.api.exception/default custom-handler
+                           java.sql.SQLException sql-exception-handler
                            ::calm calm-handler}}}
   (GET "/bang" [] (throw (RuntimeException. "kosh")))
+  (GET "/sql" [] (throw (java.sql.SQLWarning "kosh")))
   (GET "/calm" [] (throw (ex-info "fail" {:type ::calm, :oil "snake"}))))
 ```
 
