@@ -18,23 +18,29 @@ Exception handlers are 3-arity functions, getting the exception, ex-data and req
 
 example to override the default case + add a custom exception type + handler for it:
 
-```clojure
-(defn custom-handler [^Exception e data request]
-  (internal-server-error {:message (.getMessage e)}))
+```clj
+(require '[compojure.api.exception :as ex])
+(require '[ring.util.http-response :as response])
 
-(defn sql-exception-handler [^Exception e data request]
-  (internal-server-error {:message (.getMessage e), :data data, :type :database}))
-
-(defn calm-handler [^Exception e data request]
-  (enhance-your-calm {:message (.getMessage e), :data data}))
+(defn custom-handler [f type]
+  (fn [^Exception e data request]
+    (f {:message (.getMessage e), :type type})))
 
 (defapi app
-  {:exceptions {:handlers {:compojure.api.exception/default custom-handler
-                           java.sql.SQLException sql-exception-handler
-                           ::calm calm-handler}}}
-  (GET "/bang" [] (throw (RuntimeException. "kosh")))
-  (GET "/sql" [] (throw (java.sql.SQLWarning "kosh")))
-  (GET "/calm" [] (throw (ex-info "fail" {:type ::calm, :oil "snake"}))))
+  {:exceptions 
+   {:handlers 
+    {;; catches ex-infos with {:type ::calm}
+     ::calm (custom-handler response/enhance-your-calm :calm)
+     
+     ;; catches all SQLExceptions (and it's subclasses)
+     java.sql.SQLException (custom-handler response/internal-server-error :sql)
+
+     ;; log all request validation errors
+     ::ex/request-validation (ex/with-logging ex/request-parsing-handler :info)
+
+     ;; everything else
+     ::ex/default (custom-handler response/internal-server-error :unknown)}}}
+  ...)
 ```
 
 ## Logging
