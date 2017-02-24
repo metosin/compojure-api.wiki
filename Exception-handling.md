@@ -47,10 +47,12 @@ example to override the default case + add a custom exception type + handler for
 
 By default only `:compojure.api.exception/default` handler logs the messages. *Since 0.24.5*, to add logging to other default handlers you can use function `compojure.api.exception/with-logging`:
 
-```clojure
-(defapi app
-  {:exceptions {:handlers {::ex/request-parsing (ex/with-logging ex/request-parsing-handler :info)
-                           ::ex/response-validation (ex/with-logging ex/response-validation-handler :error)}}}
+```clj
+(api
+  {:exceptions 
+   {:handlers 
+    {::ex/request-parsing (ex/with-logging ex/request-parsing-handler :info)
+     ::ex/response-validation (ex/with-logging ex/response-validation-handler :error)}}}
   (POST "/bang" [] (ok)))
 ```
 
