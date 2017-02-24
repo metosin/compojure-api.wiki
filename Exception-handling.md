@@ -26,7 +26,7 @@ example to override the default case + add a custom exception type + handler for
   (fn [^Exception e data request]
     (f {:message (.getMessage e), :type type})))
 
-(defapi app
+(api
   {:exceptions 
    {:handlers 
     {;; catches ex-infos with {:type ::calm}
