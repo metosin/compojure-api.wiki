@@ -170,6 +170,7 @@ See [[Endpoints]] for details.
 ```clj
 (GET "/plus" []
   :return Long
+  :header-params [authorization :- s/String]
   :query-params [x :- (describe Long "description")
                  {y :- Long 1}]
   :summary "x+y with query-parameters. y defaults to 1."
