@@ -23,7 +23,7 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
       {:as :json, :throw-exceptions false})
     :body
     :downloads
-    (ok)))
+    (partial ok)))
 ```
 
 ### Streaming Responses
