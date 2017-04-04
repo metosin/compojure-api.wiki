@@ -11,10 +11,11 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
 (require '[ring.util.http-response :refer :all])
 (require '[manifold.deferred :as d])
 (require '[aleph.http :as http])
+(require '[schema.core :as s])
 
 (GET "/repository/:repository/downloads" []
   :summary "Async gets the clojars download count"
-  :path-params [repository :- String]
+  :path-params [repository :- (s/maybe s/Str)]
   :return Long
   (d/chain
     (http/get
@@ -22,7 +23,6 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
       {:as :json, :throw-exceptions false})
     :body
     :downloads
-    #(or % 0)
     (ok)))
 ```
 
