@@ -15,8 +15,8 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
 
 (GET "/repository/:repository/downloads" []
   :summary "Async gets the clojars download count"
-  :path-params [repository :- (s/maybe s/Str)]
-  :return Long
+  :path-params [repository :- s/Str]
+  :return (s/maybe Long)
   (d/chain
     (http/get
       (str "https://clojars.org/api/artifacts/" repository)
