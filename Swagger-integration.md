@@ -152,7 +152,7 @@ Example to enable custom authentication for the swagger-ui:
          (-> (res/unauthorized)
              (res/header "WWW-Authenticate" "Basic realm=\"whatever\""))
 
-         (= auth-header "42")
+         (= auth-header "Your Basic Auth Secret")
          (handler request)
 
          :else
