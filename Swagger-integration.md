@@ -142,6 +142,36 @@ Example to enable header-based (`x-apikey`) authentication for the swagger-ui:
   ...)
 ```
 
+Example to enable custom authentication for the swagger-ui:
+```clojure
+(defn authorized-for-docs? [handler]
+   (fn [request]
+     (let [auth-header (get (:headers request) "authorization")]
+       (cond
+         (nil? auth-header)
+         (-> (res/unauthorized)
+             (res/header "WWW-Authenticate" "Basic realm=\"whatever\""))
+
+         (= auth-header "42")
+         (handler request)
+
+         :else
+         (res/unauthorized {})))))
+
+(def app
+  (ring/api
+
+   (ring/context "/docs" req
+     :middleware [authorized-for-docs?]
+     (docs/swagger-routes
+       {:ui "/"
+        :options {:ui {:swagger-docs "/docs/swagger.json"}}
+        :spec "/swagger.json"
+        :data {:info
+               {:title "Title ..."
+                :description "Foo Bar"}}}))
+```
+
 ### Customizing Swagger output
 
 One can configure Ring-Swagger by providing options to `api-middleware` for the key `:ring-swagger`. See [Ring-Swagger docs](https://github.com/metosin/ring-swagger#customizing-swagger-spec-output) for possible options and examples.
