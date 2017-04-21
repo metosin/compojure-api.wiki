@@ -42,15 +42,15 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 ```clojure
 (def app
   (api
-   {:api {invalid-routes-fn handle-missing-routes-fn}
-    :exceptions {:handlers {::ex/default custom-exception-handler
-                            ::custom-error custom-error-handler}}
-                            :formats [:json-kw :edn :transit-json]
-    :format {:response-opts {:transit-json {:handlers transit/writers}}
+    {:api {:invalid-routes-fn handle-missing-routes-fn}
+     :exceptions {:handlers {::ex/default custom-exception-handler
+                             ::custom-error custom-error-handler}}
+     :format {:formats [:json-kw :edn :transit-json]
+              :response-opts {:transit-json {:handlers transit/writers}}
               :params-opts {:transit-json {:handlers transit/readers}}}
-    :coercion my-domain-coercion
-    :ring-swagger {:ignore-missing-mappings? true}
-    :swagger {:ui "/"
+     :coercion my-domain-coercion
+     :ring-swagger {:ignore-missing-mappings? true}
+     :swagger {:ui "/"
                :spec "/swagger.json"
                :options {:ui {:validatorUrl nil}
                :data {:info {:version "1.0.0", :title "Thingies API"}}
