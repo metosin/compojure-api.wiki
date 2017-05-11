@@ -7,23 +7,35 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
 * Endpoints and Middleware can be invoked with CPS-style enabling custom async.
 
 ```clj
-(require '[compojure.api.sweet :refer :all])
-(require '[ring.util.http-response :refer :all])
+(require '[compojure.api.sweet :refer [GET]])
+(require '[ring.util.http-response :refer [ok]])
 (require '[manifold.deferred :as d])
 (require '[aleph.http :as http])
 (require '[schema.core :as s])
 
-(GET "/repository/:repository/downloads" []
-  :summary "Async gets the clojars download count"
-  :path-params [repository :- s/Str]
-  :return (s/maybe Long)
-  (d/chain
-    (http/get
-      (str "https://clojars.org/api/artifacts/" repository)
-      {:as :json, :throw-exceptions false})
-    :body
-    :downloads
-    (partial ok)))
+(def route
+  (GET "/repository/:group/:artifact/downloads" []
+    :summary "Async gets the clojars download count"
+    :path-params [group :- s/Str, artifact :- s/Str]
+    :return (s/maybe s/Int)
+    (d/chain
+      (http/get
+        (str "https://clojars.org/api/artifacts/" group "/" artifact)
+        {:as :json, :throw-exceptions false})
+      :body
+      :downloads
+      ok)))
+
+;; sync
+(route {:request-method :get :uri "/repository/metosin/compojure-api/downloads"})
+; {:body 207917 :headers {} :status 200 :compojure.api.meta/serializable? true}
+
+;; async
+(let [respond (promise)
+      raise (promise)]
+  (route {:request-method :get :uri "/repository/metosin/compojure-api/downloads"} respond raise)
+  (deref respond 2000 ::timeout))
+; {:body 207917 :headers {} :status 200 :compojure.api.meta/serializable? true}
 ```
 
 ### Streaming Responses
