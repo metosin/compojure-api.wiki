@@ -27,13 +27,13 @@ See [Async example project](https://github.com/metosin/compojure-api/tree/master
       ok)))
 
 ;; sync
-(route {:request-method :get :uri "/repository/metosin/compojure-api/downloads"})
+(route {:request-method :get, :uri "/repository/metosin/compojure-api/downloads"})
 ; {:body 207917 :headers {} :status 200 :compojure.api.meta/serializable? true}
 
 ;; async
 (let [respond (promise)
       raise (promise)]
-  (route {:request-method :get :uri "/repository/metosin/compojure-api/downloads"} respond raise)
+  (route {:request-method :get, :uri "/repository/metosin/compojure-api/downloads"} respond raise)
   (deref respond 2000 ::timeout))
 ; {:body 207917 :headers {} :status 200 :compojure.api.meta/serializable? true}
 ```
