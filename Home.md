@@ -38,6 +38,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 
 - [Official example projects](https://github.com/metosin/compojure-api-examples)
 - [authenticated-compojure-api](https://github.com/JarrodCTaylor/authenticated-compojure-api) - An example compojure-api app demonstrating basic and token authentication using buddy
+- [role-based-auth-api](https://github.com/ksuandi/role-based-auth-api) - An example compojure-api app demonstrating custom token authentication and role-guarded routes
 
 ## Other resources
 
