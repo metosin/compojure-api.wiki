@@ -33,6 +33,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 - [[Running in Google App Engine|Google-app-engine]]
 - [[Migration from Swagger 1.2 to 2.0|Migration-from-Swagger-1.2-to-2.0]] (Compojure-api 0.20.0+)
 - [[Migration to Compojure-api 1.0.0+|Migration-Guide-to-1.0.0]]
+- [[Migration to Compojure-api 2.0.0+|Migration-Guide-to-2.0.0]]
 
 ## Example projects
 
