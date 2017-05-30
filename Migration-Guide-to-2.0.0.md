@@ -72,5 +72,7 @@ Request and response coercion now depends on the format negotiated by Muuntaja. 
 
 `middleware` has been removed, because it dangerously applied the middleware even to requests that didn't match the contained routes. Replace it with `compojure.api.core/route-middleware`, which only applies middlewares when the request is matched against the contained routes.
 
+## Still having problems?
 
+If you need help, find us on [#ring-swagger in Clojurians Slack](https://clojurians.slack.com/messages/ring-swagger/) ([join](http://clojurians.net/)) or [open an issue](https://github.com/metosin/compojure-api/issues). If this guide is missing something relevant, feel free to update it. All feedback welcome.
 
