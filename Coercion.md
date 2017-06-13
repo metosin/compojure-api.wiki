@@ -42,7 +42,7 @@ The actual input/output coercion code is generated automatically for all route d
 
 At runtime, compojure-api calls the Coercion with the route-defined model, value, type of the coercion (`:body`, `:response` or `:string`), request/response content-type and the original request. This enables different wire-formats to coerce differently (e.g. JSON vs Transit).
 
-If the coercion succeeds, coerced values are overwritten. If a coercion fails, an exception is raised with `:type` either `::ex/request-validation` or `::ex/response-validation`. To handle these, see [[Exception handling|Exception-handling]]. Default exception handlers return either `400` or `500` http responses with (machine-readable) details about the coercion failure:
+If the coercion succeeds, coerced values are overwritten over originals. If a coercion fails, an exception is raised with `:type` either `::ex/request-validation` or `::ex/response-validation`. To handle these, see [[Exception handling|Exception-handling]]. Default exception handlers return either `400` or `500` http responses with (machine-readable) details about the coercion failure:
 
 ```clj
 (-> {:uri "/schema/plus"
@@ -93,7 +93,7 @@ To add support to different validation libs (like [Bouncer](https://github.com/l
 
 # Schema coercion
 
-Uses [Ring-Swagger](https://github.com/metosin/ring-swagger) as the coercion backend, supporting both fully data-driven syntax and [Pluming](https://github.com/plumatic/plumbing) `fnk` syntax with route macros.
+Uses [Ring-Swagger](https://github.com/metosin/ring-swagger) as the coercion backend, supporting both fully data-driven syntax and [Plumbing](https://github.com/plumatic/plumbing) `fnk` syntax with route macros.
 
 ```clj
 (require '[schema.core :as s])
@@ -172,7 +172,7 @@ Without response coercion:
 
 # Spec coercion
 
-Uses [Spec-tools](https://github.com/metosin/spec-tools) as the coercion backend, supporting both fully data-driven syntax and [Pluming](https://github.com/plumatic/plumbing) `fnk` syntax with route macros. Currently, Spec [doesn't support selective runtime conforming](https://dev.clojure.org/jira/browse/CLJ-2116), so we need to wrap specs into Spec Records to do it. Spec coercion supports both vanilla specs and [data-specs](https://github.com/metosin/spec-tools#data-specs).
+Uses [Spec-tools](https://github.com/metosin/spec-tools) as the coercion backend, supporting both fully data-driven syntax and [Plumbing](https://github.com/plumatic/plumbing) `fnk` syntax with route macros. Currently, Spec [doesn't support selective runtime conforming](https://dev.clojure.org/jira/browse/CLJ-2116), so we need to wrap specs into Spec Records to do it. Spec coercion supports both vanilla specs and [data-specs](https://github.com/metosin/spec-tools#data-specs).
 
 To enable spec coercion, the following dependencies are needed:
 
