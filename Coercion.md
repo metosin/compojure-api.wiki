@@ -1,6 +1,9 @@
 ```
 [metosin/compojure-api "2.0.0-alpha2"]
 ```
+Example project: https://github.com/metosin/compojure-api/tree/master/examples/coercion
+
+# Coercion
 
 Compojure-api supports pluggable coercion with out-of-the-box implementations for [Schema](https://github.com/plumatic/schema) and [clojure.spec](https://clojure.org/guides/spec). Coercion covers both input (request data) and output (response body) data.
 
