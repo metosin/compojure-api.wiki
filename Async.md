@@ -1,3 +1,7 @@
+```
+[metosin/compojure-api "2.0.0-alpha2"]
+```
+
 Compojure-api supports the new [async ring](https://www.booleanknot.com/blog/2016/07/15/asynchronous-ring.html). 
 
 See [Async example project](https://github.com/metosin/compojure-api/tree/master/examples/async).
