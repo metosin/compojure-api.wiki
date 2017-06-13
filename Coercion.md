@@ -1,5 +1,5 @@
 ```
-[metosin/compojure-api "2.0.0-alpha2"]
+[metosin/compojure-api "2.0.0-alpha3"]
 ```
 Example project: https://github.com/metosin/compojure-api/tree/master/examples/coercion
 
