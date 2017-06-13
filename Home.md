@@ -9,17 +9,20 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 
 - [[Building Documented Apis|Building-Documented-Apis]]
 
+## 2.0.0 Guides (WIP)
+
+- [[Coercion|Coercion]]
+- [[Async]]
+- [[Migration to Compojure-api 2.0.0+|Migration-Guide-to-2.0.0]]
+
 ## Specific topics
 
-- [[Quick Intro]]
 - [[Tutorial]]
 - [[Inline Help]]
 - [[Apis & options]]
 - [[Endpoints]]
 - [[Routing|Routing]]
 - [[Middleware]]
-- [[Working with Schemas]]
-- [[Async]]
 - [[Swagger integration|Swagger-integration]]
 - [[Swagger aware File-uploads|Swagger-aware-File-uploads]]
 - [[Validation and coercion|Validation-and-coercion]]
@@ -33,7 +36,6 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 - [[Running in Google App Engine|Google-app-engine]]
 - [[Migration from Swagger 1.2 to 2.0|Migration-from-Swagger-1.2-to-2.0]] (Compojure-api 0.20.0+)
 - [[Migration to Compojure-api 1.0.0+|Migration-Guide-to-1.0.0]]
-- [[Migration to Compojure-api 2.0.0+|Migration-Guide-to-2.0.0]]
 
 ## Example projects
 
