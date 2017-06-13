@@ -101,17 +101,12 @@ Uses [Ring-Swagger](https://github.com/metosin/ring-swagger) as the coercion bac
     {:coercion :schema}
 
     (context "/math/:a" []
-      ;; path-parameter should be a number
       :path-params [a :- s/Int]
 
       (POST "/plus" []
-        ;; query-parameters should be numbers, `c` defaults to 0
         :query-params [b :- s/Int, {c :- s/Int 0}]
-        ;; body should be a map with a `:d` number
         :body [numbers {:d s/Int}]
-        ;; response for 200 should be a map with `:total` number
         :return {:total s/Int}
-        ;; input is already coerced here.
         (ok {:total (+ a b c (:d numbers))})))
 
     (context "/data-math" []
@@ -214,17 +209,12 @@ To enable spec coercion, the following dependencies are needed:
     {:coercion :spec}
 
     (context "/math/:a" []
-      ;; path-parameter should be a number
       :path-params [a :- ::a]
 
       (POST "/plus" []
-        ;; query-parameters should be numbers, `c` defaults to 0
         :query-params [b :- ::b, {c :- ::c 0}]
-        ;; body should be a map with a `:d` number
         :body [numbers (s/keys :req-un [::d])]
-        ;; response for 200 should be a map with `:total` number
         :return (s/keys :req-un [::total])
-        ;; input is already coerced here.
         (ok {:total (+ a b c (:d numbers))})))
 
     (context "/data-math" []
@@ -256,17 +246,12 @@ If you are not fan of the predefined specs & global registry, you can also use d
     {:coercion :spec}
 
     (context "/math/:a" []
-      ;; path-parameter should be a number
       :path-params [a :- spec/int?]
 
       (POST "/plus" []
-        ;; query-parameters should be numbers, `c` defaults to 0
         :query-params [b :- spec/int?, {c :- spec/int? 0}]
-        ;; body should be a map with a `:d` number
         :body [numbers {:d spec/int?}]
-        ;; response for 200 should be a map with `:total` number
         :return {:total ::total}
-        ;; input is already coerced here.
         (ok {:total (+ a b c (:d numbers))})))
 
     (context "/data-math" []
