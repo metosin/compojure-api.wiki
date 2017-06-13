@@ -11,14 +11,14 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 
 ## 2.0.0 Guides (WIP)
 
-- [[Coercion|Coercion]]
-- [[Async]]
+- [[Schema & Spec Coercion|Coercion]]
+- [[Going Async|Async]]
+- [[Inline Help]]
 - [[Migration to Compojure-api 2.0.0+|Migration-Guide-to-2.0.0]]
 
 ## Specific topics
 
 - [[Tutorial]]
-- [[Inline Help]]
 - [[Apis & options]]
 - [[Endpoints]]
 - [[Routing|Routing]]
