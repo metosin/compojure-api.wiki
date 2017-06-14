@@ -163,7 +163,7 @@ Without response coercion:
 
 (def no-response-coercion
   (schema-coercion/create-coercion
-    (dissoc schema-coercion/default-options :response)))
+    (assoc schema-coercion/default-options :response nil)))
 
 (api
   {:coercion no-response-coercion}
@@ -243,7 +243,7 @@ To enable spec coercion, the following dependencies are needed:
 
 ## Data-specs
 
-If you are not fan of the predefined specs & global registry, you can also use data-specs.
+If you are not fan of the predefined specs & global registry, you can also use [data-specs](https://github.com/metosin/spec-tools#data-specs).
 
 ```clj
 (def app
@@ -310,7 +310,7 @@ Without response coercion:
 
 (def no-response-coercion
   (spec-coercion/create-coercion
-    (dissoc spec-coercion/default-options :response)))
+    (assoc spec-coercion/default-options :response nil)))
 
 (api
   {:coercion no-response-coercion}
