@@ -177,7 +177,10 @@ With `json-coercion` for all responses:
 
 (def my-coercion
   (schema-coercion/create-coercion
-    (assoc-in schema-coercion/default-options [:response :default] schema-coercion/json-coercion)))
+    (assoc-in 
+      schema-coercion/default-options 
+      [:response :default] 
+      schema-coercion/json-coercion)))
 
 (api
   {:coercion my-coercion}
