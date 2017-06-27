@@ -170,6 +170,20 @@ Without response coercion:
   ...}
 ```
 
+With `json-coercion` for all responses:
+
+```clj
+(require '[compojure.api.coercion.schema :as schema-coercion])
+
+(def my-coercion
+  (schema-coercion/create-coercion
+    (assoc-in schema-coercion/default-options [:response :default] schema-coercion/json-coercion)))
+
+(api
+  {:coercion my-coercion}
+  ...}
+```
+
 # Spec coercion
 
 Uses [Spec-tools](https://github.com/metosin/spec-tools) as the coercion backend, supporting both fully data-driven syntax and [Plumbing](https://github.com/plumatic/plumbing) `fnk` syntax with route macros. Currently, Spec [doesn't support selective runtime conforming](https://dev.clojure.org/jira/browse/CLJ-2116), so we need to wrap specs into Spec Records to do it. Spec coercion supports both vanilla specs and [data-specs](https://github.com/metosin/spec-tools#data-specs).
