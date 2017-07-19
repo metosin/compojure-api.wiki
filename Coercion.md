@@ -1,5 +1,5 @@
 ```
-[metosin/compojure-api "2.0.0-alpha3"]
+[metosin/compojure-api "2.0.0-alpha5"]
 ```
 Example project: https://github.com/metosin/compojure-api/tree/master/examples/coercion
 
@@ -170,7 +170,7 @@ Without response coercion:
   ...}
 ```
 
-With `json-coercion` for all responses:
+With `json-coercion` for all responses (the default in previous compojure api 1.x):
 
 ```clj
 (require '[compojure.api.coercion.schema :as schema-coercion])
@@ -180,7 +180,7 @@ With `json-coercion` for all responses:
     (assoc-in 
       schema-coercion/default-options 
       [:response :default] 
-      schema-coercion/json-coercion)))
+      schema-coercion/json-coercion-matcher)))
 
 (api
   {:coercion my-coercion}
