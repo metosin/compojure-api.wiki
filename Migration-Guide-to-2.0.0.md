@@ -57,7 +57,7 @@ Before, this was ok:
 
 ```clj
 (api
-  (GET "/return
+  (GET "/tags" []
     :return {:tags #{s/Keyword}}
     (ok {:tags #{"kikka", "kakka", kukka"}})))
 ```
@@ -79,7 +79,7 @@ With 2.0.0, it will fail as the return value is not coerced, just validated by d
 
 (api
   {:coercion json-coerce-all-responses}
-  (GET "/return
+  (GET "/tags" []
     :return {:tags #{s/Keyword}}
     (ok {:tags #{"kikka", "kakka", kukka"}})))
 ```
