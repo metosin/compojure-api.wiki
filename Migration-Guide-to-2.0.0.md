@@ -51,6 +51,39 @@ Request and response coercion now depends on the format negotiated by Muuntaja. 
 | `application/msgpack` | `json-coercion-matcher` | validate |
 | `application/x-yaml` | `json-coercion-matcher` | validate |
 
+### How does this effect my routes?
+
+Before, this was ok:
+
+```clj
+(api
+  (GET "/return
+    :return {:tags #{s/Keyword}}
+    (ok {:tags #{"kikka", "kakka", kukka"}})))
+```
+
+With 2.0.0, it will fail as the return value is not coerced, just validated by default. One can set back the JSON-coercion either as default for all formats or for certain formats only:
+
+```clj
+(require '[compojure.api.coercion.schema :as cs])
+
+;; for all formats
+(def json-coerce-all-responses
+  (cs/create-coercion
+    (assoc-in cs/default-options [:response :default] cs/json-coercion-matcher)))
+
+;; just for application/json
+(def json-coerce-responses
+  (cs/create-coercion
+    (assoc-in cs/default-options [:response :formats "application/json"] cs/json-coercion-matcher)))
+
+(api
+  {:coercion json-coerce-all-responses}
+  (GET "/return
+    :return {:tags #{s/Keyword}}
+    (ok {:tags #{"kikka", "kakka", kukka"}})))
+```
+
 * If you have custom `coercion`s, they should continue to work as before.
 * `default-coercion-matchers` has been replaced by `default-coercion-options`.
 
