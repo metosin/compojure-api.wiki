@@ -23,7 +23,22 @@ We now use [Muuntaja](https://github.com/metosin/muuntaja) instead of [ring-midd
 
 * The api option `:format` has been removed. Use `:formats` instead. It should be either a Muuntaja instance, Muuntaja options map, or `nil` to disable Muuntaja.
 * See [the instructions for configuring Muuntaja](https://github.com/metosin/muuntaja/wiki/Configuration).
-* If you haven't configured `:format`, you do not need to do anything.
+   * If you haven't configured `:format`, you can ignore this.
+* By default, support for `application/yaml` & `application/msgpack` have been dropped (smaller core). If you want to use them, do this:
+   * add a dependency to `[circleci/clj-yaml "0.5.6"]` &/ `[clojure-msgpack "1.2.0"]`
+   * configure your `api` to serve those formats (coercion is pre-set for both):
+
+```clj
+(require '[muuntaja.core :as muuntaja])
+(require '[muuntaja.format.yaml :as yaml-format])
+(require '[muuntaja.format.msgpack :as msgpack-format])
+
+(api
+  {:formats (-> muuntaja/default-options)
+                (yaml-format/with-yaml-format)
+                (msgpack-format/with-msgpack-format))}
+  ...)
+```
 
 ## Static `context` optimization
 
