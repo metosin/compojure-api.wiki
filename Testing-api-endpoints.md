@@ -1,4 +1,4 @@
-#Testing api endpoints
+# Testing api endpoints
 
 To start a project with tests using Leiningen template compojure-api use the option `+my-framework-test`.
 Actually the template compojure-api supports `clojure-test` and `midje`:
@@ -10,7 +10,7 @@ lein new compojure-api my-api +clojure-test
 lein new compojure-api my-api +midje
 ```
 
-##Initial Test
+## Initial Test
 After creating the project we get the follow test:
 
 **core_test.clj**
@@ -35,7 +35,7 @@ After creating the project we get the follow test:
 
 by default, compojure-api use [ring-mock](https://github.com/weavejester/ring-mock) to mock requests. 
 
-##Testing GET endpoint
+## Testing GET endpoint
 
 ```clojure
 (testing "Test GET request to /hello?name={a-name} returns expected response"
@@ -45,7 +45,7 @@ by default, compojure-api use [ring-mock](https://github.com/weavejester/ring-mo
     (is (= (:result body) 3))))
 ```
 
-##Testing POST endpoint
+## Testing POST endpoint
 
 ```clojure
 (testing "Test POST request to /echo returns expected response"
