@@ -30,7 +30,7 @@ by evaluating the `defapi`s. There are two meta-data handlers that have changed.
 - `:nickname` --> `:operationId`
 - `:notes` --> `:description`
 
-### Dry-run you app
+### Dry-run your app
 
 Most probably your app now starts and if so, should works as before, but you are getting loads of warnings to STDOUT about the deprecated stuff.
 
