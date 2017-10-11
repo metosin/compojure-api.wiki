@@ -196,8 +196,8 @@ To enable spec coercion, the following dependencies are needed:
 * Clojure 1.9:
 
 ```clj
-[org.clojure/clojure "1.9.0-alpha17"]
-[metosin/spec-tools "0.2.2"]
+[org.clojure/clojure "1.9.0-beta2"]
+[metosin/spec-tools "0.4.0"]
 ```
 
 * Clojure 1.8:
