@@ -15,7 +15,6 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 - [[Going Async|Async]]
 - [[Inline Help]]
 - [[Migration to Compojure-api 2.0.0+|Migration-Guide-to-2.0.0]]
-- [[Validating apis]]
 
 ## Specific topics
 
