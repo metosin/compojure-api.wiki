@@ -146,3 +146,69 @@ After the URI and requests, a route takes a series of key-value arguments that l
 ```
 
 Finally the last part of a route is a body expression which needs to return a HTTP response. In our case, we're returning a simple `OK`, with a body containing a result map with our random die roll. 
+
+Notice also many of the things we *didn't* have to write: there's little boilerplate, the code is almost declarative, and things like JSON parsing/rendering, request mangling, error-checking of inputs/outputs, etc. are unnecesssary. We just tell compojure-api what we want our route to look like and what we expect, and it handles the rest. [Simples!](https://greengayle.files.wordpress.com/2010/07/simples.jpg)
+
+### Error checking and Handling parameters
+
+So our existing route is pretty simple stuff, but it's not gonna do a whole lot or be very useful without being able to take parameters to tell it what kind of dice we want, how many, and so forth. We'll go through a couple of the many handy ways that compojure-api lets to handle parameters, but first let's throw in a quick function to make things easier for our needs:
+
+```clj
+(defn roll-dice [n s]
+  (let [roll (take n (repeatedly #(inc (rand-int s))))]
+    {:total (reduce + roll)
+     :roll roll}))
+```
+
+We'll also want to update the result schema to match the return of our new helper function:
+```clj
+(s/defschema Result
+  {:total s/Int
+   :roll [s/Int]})
+```
+
+Now you can probably spot that we've also forgotten one more thing in our app, but before we fix it, go have another try at a request from our `/api/roll` route and see what happens. You should get something like this:
+
+```json
+{
+  "errors": {
+    "total": "missing-required-key",
+    "roll": "missing-required-key",
+    "result": "disallowed-key"
+  }
+}
+```
+
+Look at that! Schema and compojure-api caught our bug: the `/roll` route hasn't been updated, so the response body doesn't match our new schema. Hooray for run-time error checking! Let's fix that real quick by updating the body of our route:
+```clj
+(ok (roll-dice 1 6))
+```
+
+Now, let's add a new route above our old GET route, with some path parameters to let us get multiple dice in different sizes: 
+```clj
+(GET "/roll/:n/:s" []
+  :path-params [n :- s/Int
+                s :- s/Int]
+  :return Result
+  :summary "Rolls :n dice of sides :s"
+  (ok (roll-dice n s)))
+```
+There are two steps to working with path params: the URI, and the `:path-params` key. Within the URI we can indicate which segments are to be values by preceding their names with a `:`. We then match those names to input schema with the argument to the `:path-params` key, which expects a vector of names assigned to schema. 
+
+You can now give this a try by going to [localhost:3000/api/roll/4/6], which should return a lovely JSON response of both the dice it rolled and a total. We also have error-checking here too. Try using a string instead of an int in the url and see what happens: [localhost:3000/api/roll/4/dave]
+
+We can also do body parameters, with schema checking. Let's add a POST route where we can send a roll and get a result back:
+
+```clj
+(POST "/roll" []
+  :body [{:keys [num sides]} Request]
+  :return Result
+  :summary "Given a correct request body with keys :num and :sides, returns result of roll"
+  (ok (roll-dice num sides)))
+```
+
+At the `:body` key we can see also another useful feature, beloved by all Clojurists: destructuring! The `:body` key uses `let` syntax, so we can destructure our incoming body right there alongside the schema. As expected, the route also performs Schema checking on the incoming request body. Have a poke with Swagger UI and try what happens if you leave out a key or add one to the body that shouldn't be there. 
+
+### Conclusion
+
+This is of course only barely scratching the surface of what compojure-api is capable of, from other forms of parameter handling, middlewares, multipart params, clojure.spec support, and more, but this should be enough to get you started on how to work with the basics. Happy Clojuring!
