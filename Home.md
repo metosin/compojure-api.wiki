@@ -19,7 +19,7 @@ The old (bloated) README, with lot's of stuff in (TODO: rewrite into separate pa
 ## Specific topics
 
 - [[Tutorial]]
-- [[Apis & options]]
+- [[APIs and Aptions]]
 - [[Endpoints]]
 - [[Routing|Routing]]
 - [[Middleware]]
