@@ -1,3 +1,5 @@
+<!-- Should be up to date up to 2.0.0-alpha19 -->
+
 **NOTE: Compojure-api 2.0.0 has not been released yet. For a preview, you can try the Compojure-api 1.2.0 alphas. What was supposed to become Compojure-api 1.2.0 will be released as 2.0.0.**
 
 ## About
@@ -6,10 +8,12 @@ Compojure-api 2.0.0 has the following breaking changes:
 
 * Compojure-api 2.0.0 requires Java 1.8 or later (because of Muuntaja).
 * We now use Muuntaja instead of ring-middleware-format; `:format` options need migrating
+* YAML and msgpack support is not enabled by default
 * Static `context` calls are optimized in a way that can break some existing code.
 * Request and response coercion now depends on the content type.
 * `swagger-ui` and `swagger-docs` now take options map instead of varargs.
 * `middleware` was removed; use `route-middleware` instead
+* `defapi` was removed; use `def` and `api` instead
 
 The details are below.
 
@@ -50,8 +54,16 @@ If your `context` is static (there are no route parameters), it's evaluated only
     (GET "/noon-route" [] (ok "it's noon")))
 ```
 
-In this case, replace `context` with `dynamic-context`. If you're unsure, you can replace any `context` calls with `dynamic-context`. This gives you the same behavior and performance as `context` in Compojure-api 1.1. 
+In this case, set `:dynamic` metadata to `true`:
 
+```clojure
+(context "/static" []
+  :dynamic true
+  (if (its-noon?)
+    (GET "/noon-route" [] (ok "it's noon")))
+```
+
+If you're unsure, you can set `:dynamic` to `true` for every `context`. This gives you the same behavior and performance as `context` in Compojure-api 1.1. 
 
 ## Request and response coercion
 
@@ -77,7 +89,7 @@ Before, this was ok:
     (ok {:tags #{"kikka", "kakka", kukka"}})))
 ```
 
-With 2.0.0, it will fail as the return value is not coerced, just validated by default. One can set back the JSON-coercion either as default for all formats or for certain formats only:
+With 2.0.0, it will fail as the return value is not coerced, just validated by default. One can set back the JSON coercion either as default for all formats or for certain formats only:
 
 ```clj
 (require '[compojure.api.coercion.schema :as cs])
@@ -119,6 +131,10 @@ With 2.0.0, it will fail as the return value is not coerced, just validated by d
 ## `middleware` and `route-middleware`
 
 `middleware` has been removed, because it dangerously applied the middleware even to requests that didn't match the contained routes. Replace it with `compojure.api.core/route-middleware`, which only applies middlewares when the request is matched against the contained routes.
+
+## `defapi`
+
+`defapi` has been removed. Replace `(defapi foo ...)` with `(def foo (api ...))`.
 
 ## Changes to not-that-public APIs
 
