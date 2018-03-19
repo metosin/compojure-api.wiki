@@ -197,7 +197,14 @@ There are two steps to working with path params: the URI, and the `:path-params`
 
 You can now give this a try by going to [http://localhost:3000/api/roll/4/6](http://localhost:3000/api/roll/4/dave), which should return a lovely JSON response of both the dice it rolled and a total. We also have error-checking here too. Try using a string instead of an int in the url and see what happens: [http://localhost:3000/api/roll/4/dave](http://localhost:3000/api/roll/4/dave)
 
-We can also do body parameters, with schema checking. Let's add a POST route where we can send a roll and get a result back:
+We can also do body parameters, with schema checking. First we'll add a new schema for the body request:
+```clj
+(s/defschema Request
+  {:num s/Int
+   :sides s/Int})
+```
+
+Now let's add a POST route where we can send a `Request` and get a `Result` back:
 
 ```clj
 (POST "/roll" []
