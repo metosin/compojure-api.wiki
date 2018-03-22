@@ -46,7 +46,7 @@ Then, on your context/routes/endpoint, add keywords for the new middleware
 and the restructure-param to use it:
 
 ```clj
-    :middleware [wrap-session-auth]
+    :middleware [wrap-session-auth] ;; If you do not wrap these routes elsewhere
     :auth-rules authenticated?
 ```
 
