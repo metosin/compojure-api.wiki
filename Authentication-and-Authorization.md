@@ -8,8 +8,9 @@ This code uses buddy. To start, you’ll need some new middleware to apply the a
     (ns my-app.middleware
       (:require [buddy.auth.middleware :refer [wrap-authentication wrap-authorization]]
                 [buddy.auth.backends.session :refer [session-backend]]))
+`
 
-    (defn wrap-session-auth [handler]
+`    (defn wrap-session-auth [handler]
       (let [backend (session-backend)]
         (-> handler
             (wrap-authentication backend)
