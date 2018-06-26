@@ -17,7 +17,7 @@ Compojure-api 2.0.0 has the following breaking changes:
 
 The details are below.
 
-**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.10 (the last pre-2.0.0 version) before upgrading to 2.0.0. If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
+**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.11 (the last pre-2.0.0 version) before upgrading to 2.0.0. If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
 
 * See also the full [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.md).
 
@@ -29,18 +29,18 @@ We now use [Muuntaja](https://github.com/metosin/muuntaja) instead of [ring-midd
 * See [the instructions for configuring Muuntaja](https://github.com/metosin/muuntaja/wiki/Configuration).
    * If you haven't configured `:format`, you can ignore this.
 * By default, support for `application/yaml` & `application/msgpack` have been dropped (smaller core). If you want to use them, do this:
-   * add a dependency to `[circleci/clj-yaml "0.5.6"]` &/ `[clojure-msgpack "1.2.0"]`
+   * add a dependency to `[metosin/muuntaja-yaml "0.6.0-alpha1"]` &/ `[metosin/muuntaja-msgpack "0.6.0-alpha1"]`
    * configure your `api` to serve those formats (coercion is pre-set for both):
 
 ```clj
-(require '[muuntaja.core :as muuntaja])
-(require '[muuntaja.format.yaml :as yaml-format])
-(require '[muuntaja.format.msgpack :as msgpack-format])
+(require '[muuntaja.core :as m])
+(require '[muuntaja.format.yaml])
+(require '[muuntaja.format.msgpack])
 
 (api
-  {:formats (-> muuntaja/default-options)
-                (yaml-format/with-yaml-format)
-                (msgpack-format/with-msgpack-format))}
+  {:formats (-> m/default-options)
+                (m/install muuntaja.format.yaml/format)
+                (m/install muuntaja.format.msgpack/format))}
   ...)
 ```
 
