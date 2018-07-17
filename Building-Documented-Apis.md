@@ -61,7 +61,7 @@ The top-level route-function in compojure-api is `compojure.api.api/api`. It tak
 
 ## Defapi
 
-`compojure.api.core/defapi` is just a shortcut for defining an api:
+`compojure.api.core/defapi`(deprecated 2.0.0-alpha18) is just a shortcut for defining an api:
 
 ```clojure
 (defapi app
