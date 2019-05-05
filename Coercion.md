@@ -129,6 +129,8 @@ Uses [Ring-Swagger](https://github.com/metosin/ring-swagger) as the coercion bac
     (slurp)
     (cheshire.core/parse-string true))
 ; {:total 3}
+
+
 ```
 
 ## Custom Schema coercion
@@ -256,6 +258,50 @@ To enable spec coercion, the following dependencies are needed:
     (slurp)
     (cheshire.core/parse-string true))
 ; {:total 3}
+
+(println (-> {:request-method :post
+              :uri            "/math/3/plus"
+              :query-params {:b "4", :c "5"}
+              :body-params {:d 6}}
+             (app)
+             :body
+             (slurp)
+             (cheshire/parse-string true)))
+; => {:total 18}
+
+(println (-> {:request-method :post
+              :uri            "/math/3/plus"
+              :query-params {:b 4}
+              :body-params {:d 6}}
+             (app)
+             :body
+             (slurp)
+             (cheshire/parse-string true)))
+; => {:total 13}
+
+(println (-> {:request-method :post
+              :uri            "/math/3/plus"
+              :query-params {:c 5}
+              :body-params {:d 6}}
+             (app)
+             :body
+             (slurp)
+             (cheshire/parse-string true)))
+; => map which contains error description
+; look at :pred (clojure.core/fn [%] (clojure.core/contains? % :b)) to understand the error
+; we should include :b in query params
+
+(println (-> {:request-method :post
+              :uri            "/math/3/plus"
+              :query-params {:b 4 :c 5}
+              :body-params {:d "6"}}
+             (app)
+             :body
+             (slurp)
+             (cheshire/parse-string true)))
+; => map which contains error description
+; look at :path [d], :pred clojure.core/int? to understand the error
+; :d in :body-params should be a number
 ```
 
 ## Data-specs
