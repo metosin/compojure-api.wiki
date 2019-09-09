@@ -23,7 +23,7 @@ In the namespace of your endpoints, you’ll need authorization rules and a chec
 ```clj
     (:require [buddy.auth.accessrules :refer [restrict]]
               [buddy.auth :refer [authenticated?]]
-              [my-app.middleware :refer [wrap-session-auth])
+              [my-app.middleware :refer [wrap-session-auth]])
 ```
 
 This is how buddy wraps access rules for a handler:
