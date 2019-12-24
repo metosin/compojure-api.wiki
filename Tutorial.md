@@ -120,7 +120,7 @@ Now under our `/api` context, we'll make a simple base route, `/roll` that rolls
   (ok {:result (inc (rand-int 6))}))
 ```
 
-Now you can go over to your browser and give it a try, just head to [http://localhost:3000/api/roll](http://localhost:3000/api/roll/4/dave) and you should see in your browser a JSON response containing a random number. You can also open up the Swagger UI and try out different response types like EDN or transit+json. 
+Now you can go over to your browser and give it a try, just head to [http://localhost:3000/api/roll](http://localhost:3000/api/roll) and you should see in your browser a JSON response containing a random number. You can also open up the Swagger UI and try out different response types like EDN or transit+json. 
 
 [But what does it all mean?](http://www.davidverity.com/wp-content/uploads/2017/03/The-Unexamined-Life.jpg)
 
@@ -195,7 +195,7 @@ Now, let's add a new route above our old GET route, with some path parameters to
 ```
 There are two steps to working with path params: the URI, and the `:path-params` key. Within the URI we can indicate which segments are to be values by preceding their names with a `:`. We then match those names to input schema with the argument to the `:path-params` key, which expects a vector of names assigned to schema. 
 
-You can now give this a try by going to [http://localhost:3000/api/roll/4/6](http://localhost:3000/api/roll/4/dave), which should return a lovely JSON response of both the dice it rolled and a total. We also have error-checking here too. Try using a string instead of an int in the url and see what happens: [http://localhost:3000/api/roll/4/dave](http://localhost:3000/api/roll/4/dave)
+You can now give this a try by going to [http://localhost:3000/api/roll/4/6](http://localhost:3000/api/roll/4/6), which should return a lovely JSON response of both the dice it rolled and a total. We also have error-checking here too. Try using a string instead of an int in the url and see what happens: [http://localhost:3000/api/roll/4/dave](http://localhost:3000/api/roll/4/dave)
 
 We can also do body parameters, with schema checking. First we'll add a new schema for the body request:
 ```clj
