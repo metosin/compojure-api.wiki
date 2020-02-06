@@ -210,8 +210,6 @@ To enable spec coercion, the following dependencies are needed:
 [clojure-future-spec "1.9.0-alpha17"]
 ```
 
-**NOTE**: Spec doesn't produce swagger-docs yet, up next via in https://github.com/metosin/spec-swagger
-
 ## Vanilla specs
 
 ```clj
