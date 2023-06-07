@@ -36,7 +36,7 @@ example to override the default case + add a custom exception type + handler for
      java.sql.SQLException (custom-handler response/internal-server-error :sql)
 
      ;; log all request validation errors
-     ::ex/request-validation (ex/with-logging ex/request-parsing-handler :info)
+     ::ex/request-validation (ex/with-logging ex/request-validation-handler :info)
 
      ;; everything else
      ::ex/default (custom-handler response/internal-server-error :unknown)}}}
