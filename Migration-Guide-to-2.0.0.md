@@ -17,7 +17,7 @@ Compojure-api 2.0.0 has the following breaking changes:
 
 The details are below.
 
-**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.11 (the last pre-2.0.0 version) before upgrading to 2.0.0. If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
+**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.13 (the last pre-2.0.0 version) before upgrading to 2.0.0. If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
 
 * See also the full [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.md).
 
