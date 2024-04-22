@@ -78,7 +78,7 @@ Request and response coercion now depends on the format negotiated by Muuntaja. 
 | `application/msgpack` | `json-coercion-matcher` | validate |
 | `application/x-yaml` | `json-coercion-matcher` | validate |
 
-### How does this effect my routes?
+### How does this affect my routes?
 
 Before, this was ok:
 
