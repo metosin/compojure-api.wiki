@@ -15,7 +15,7 @@ Compojure-api 2.0.0 has the following breaking changes:
 
 The details are below.
 
-**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.13 (the last pre-2.0.0 version) before upgrading to 2.0.0. If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
+**NOTE**: If you're using version older than `1.1.x`, please first upgrade to 1.1.13 (the last pre-2.0.0 version) before upgrading to 2.0.0. See also [Migration Guide to 1.1.11](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.1.11) If you're using pre-1.0.0 version, see [the migration guide to 1.0.0](https://github.com/metosin/compojure-api/wiki/Migration-Guide-to-1.0.0).
 
 * See also the full [CHANGELOG](https://github.com/metosin/compojure-api/blob/master/CHANGELOG.md).
 
@@ -90,20 +90,6 @@ With 2.0.0, it will fail as the return value is not coerced, just validated by d
 
 * If you have custom `coercion`s, they should continue to work as before.
 * `default-coercion-matchers` has been replaced by `default-coercion-options`.
-
-## `swagger-ui` and `swagger-docs`
-
-`swagger-ui` and `swagger-docs` now take an options map with a `path` key instead of an optional path and vararg options.
-
-```clojure
-;; Compojure-api 1.1
-(swagger-ui "/swagger")
-
-;; Compojure-api 2.0
-(swagger-ui {:path "/swagger"})
-```
-
-`swagger-routes` and `:swagger` api options work as before.
 
 ## `middleware` and `route-middleware`
 
