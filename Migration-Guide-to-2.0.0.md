@@ -111,12 +111,6 @@ With 2.0.0, it will fail as the return value is not coerced, just validated by d
 
 If `middleware` is needed for backwards-compatibility reasons, set JVM property `-Dcompojure.api.core.allow-dangerous-middleware=true`.
 
-## Changes to not-that-public APIs
-
-You probably aren't using these, but if you are, here you go:
-
-* `compojure.api.routes/create` was removed; use `compojure.api.routes/map->Route` instead.
-
 ## Still having problems?
 
 If you need help, find us on [#ring-swagger in Clojurians Slack](https://clojurians.slack.com/messages/ring-swagger/) ([join](http://clojurians.net/)) or [open an issue](https://github.com/metosin/compojure-api/issues). If this guide is missing something relevant, feel free to update it. All feedback welcome.
